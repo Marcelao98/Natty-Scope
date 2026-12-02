@@ -1,0 +1,94 @@
+/* Padrão visual da Vatty: "oficina de som". Fundo escuro, hologramas, remendos, costura e fita cassete.
+   Sem fonte nem recurso externo: o app é local e funciona offline. */
+:root {
+  /* Cores: tiradas da arte da Vatty (fundo escuro, hologramas ciano e âmbar, cabelo rosa, couro) */
+  --oficina:  #090b12;   /* fundo: o escuro atrás dela */
+  --bancada:  #121723;   /* painéis */
+  --remendo:  #1c2335;   /* painel elevado / hover */
+  --papel:    #e9f1f7;   /* texto */
+  --papel-2:  #9fb0c4;   /* texto secundário */
+  --ouvido:   #2fd4f2;   /* ciano holograma: ação, progresso, "ouvindo" */
+  --costura:  #ff9a3d;   /* âmbar: fio, destaque, [?] */
+  --fone:     #ff7eb6;   /* rosa do cabelo: atenção, erro, gravando */
+  --couro:    #8a5a35;   /* avental: detalhes, selos */
+  --fio-vazio:#2c3650;   /* linha ainda não feita */
+  --sobre-ouvido: #04202a; /* texto sobre --ouvido */
+
+  /* Tipo: uma família do sistema; horário em mono */
+  --fonte: "Avenir Next", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Escala 1.2 (base 16px) */
+  --t-1: 0.833rem; --t0: 1rem; --t1: 1.2rem; --t2: 1.44rem; --t3: 1.728rem; --t4: 2.488rem;
+
+  /* Forma */
+  --raio: 14px;          /* painéis */
+  --raio-p: 8px;         /* botões e chips */
+  --espaco: 8px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema="escuro"]) {
+    --oficina:#f1f5f9; --bancada:#ffffff; --remendo:#e4ebf3;
+    --papel:#0f1a2b; --papel-2:#506078; --fio-vazio:#c3cfdf;
+    --ouvido:#0a7f99; --costura:#b85c00; --fone:#c2306f; --couro:#7a4a28; --sobre-ouvido:#ffffff;
+  }
+}
+:root[data-tema="claro"] {
+  --oficina:#f1f5f9; --bancada:#ffffff; --remendo:#e4ebf3;
+  --papel:#0f1a2b; --papel-2:#506078; --fio-vazio:#c3cfdf;
+  --ouvido:#0a7f99; --costura:#b85c00; --fone:#c2306f; --couro:#7a4a28; --sobre-ouvido:#ffffff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--oficina); color: var(--papel); font: 400 var(--t0)/1.55 var(--fonte); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 calc(var(--espaco) * 1.5); letter-spacing: -0.01em; }
+h1 { font-size: var(--t4); font-weight: 800; } h2 { font-size: var(--t2); font-weight: 700; } h3 { font-size: var(--t1); font-weight: 650; }
+p { max-width: 68ch; }
+a { color: var(--ouvido); }
+:focus-visible { outline: 3px solid var(--costura); outline-offset: 2px; }
+
+/* Painel: a borda tracejada é a costura que prende o remendo */
+.remendo { background: var(--bancada); border: 2px dashed var(--fio-vazio); border-radius: var(--raio); padding: calc(var(--espaco) * 2.5); }
+.remendo.ativo { border-color: var(--costura); }
+
+/* Botões */
+.btn { font: 650 var(--t0)/1 var(--fonte); padding: 12px 18px; border-radius: var(--raio-p); border: 2px solid transparent; cursor: pointer; }
+.btn-principal { background: var(--ouvido); color: var(--sobre-ouvido); }
+.btn-principal:hover { filter: brightness(1.08); }
+.btn-calmo { background: var(--remendo); color: var(--papel); border-color: var(--fio-vazio); }
+.btn-calmo:hover { border-color: var(--ouvido); }
+.btn-perigo { background: transparent; color: var(--fone); border-color: var(--fone); }
+
+/* Horário clicável e trecho duvidoso */
+.horario { font: 500 var(--t-1)/1 var(--mono); color: var(--ouvido); background: var(--remendo); padding: 3px 7px; border-radius: 6px; text-decoration: none; }
+.duvida { background: color-mix(in srgb, var(--costura) 22%, transparent); border-bottom: 2px dashed var(--costura); border-radius: 3px; }
+
+/* Estados da fila */
+.estado { font: 650 var(--t-1)/1 var(--fonte); padding: 5px 10px; border-radius: 999px; border: 2px solid currentColor; display: inline-block; }
+.estado-fila { color: var(--papel-2); } .estado-rodando { color: var(--ouvido); }
+.estado-pronto { color: var(--costura); } .estado-erro { color: var(--fone); }
+
+/* Barra de progresso: costura sendo feita, ponto a ponto */
+.costura { --p: 0%; position: relative; height: 10px; border-radius: 5px; overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--fio-vazio) 0 12px, transparent 12px 18px); }
+.costura > i { position: absolute; inset: 0 auto 0 0; width: var(--p); transition: width .4s ease;
+  background: repeating-linear-gradient(90deg, var(--ouvido) 0 12px, transparent 12px 18px); }
+@media (prefers-reduced-motion: reduce) { .costura > i { transition: none; } }
+
+/* Terminal: painel de log, sempre escuro */
+.terminal { background: #120f1d; color: #d9d2ea; font: 400 var(--t-1)/1.6 var(--mono); border-radius: var(--raio-p); padding: 14px; overflow: auto; max-height: 260px; }
+.terminal .ok { color: #2fd4f2; } .terminal .aviso { color: #ff9a3d; } .terminal .erro { color: #ff7eb6; }
+
+/* Holograma: o cartão de transcrição que flutua ao redor da Vatty (leitor, resultados da busca) */
+.holo { position: relative; background: color-mix(in srgb, var(--ouvido) 7%, var(--bancada)); border: 1px solid var(--ouvido);
+  border-radius: 4px; padding: 14px 16px; box-shadow: 0 0 18px color-mix(in srgb, var(--ouvido) 25%, transparent); }
+.holo.ambar { border-color: var(--costura); background: color-mix(in srgb, var(--costura) 7%, var(--bancada));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--costura) 25%, transparent); }
+.holo .horario { background: transparent; padding: 0; margin-right: 8px; }
+/* Onda de áudio como linha decorativa de um cartão */
+.onda { height: 22px; margin-top: 10px; opacity: 1;
+  background: var(--ouvido);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  clip-path: polygon(0% 50%,7% 20%,13% 70%,20% 35%,27% 90%,33% 10%,40% 60%,47% 25%,53% 80%,60% 15%,67% 65%,73% 30%,80% 85%,87% 40%,93% 60%,100% 50%,100% 64%,93% 74%,87% 54%,80% 99%,73% 44%,67% 79%,60% 29%,53% 94%,47% 39%,40% 74%,33% 24%,27% 100%,20% 49%,13% 84%,7% 34%,0% 64%); }
+.avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--fone); }
