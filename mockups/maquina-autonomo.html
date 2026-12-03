@@ -27,6 +27,15 @@
   --mostrador:#CFE3D6; --tinta:#10302a; --agulha:#0d1f1b; --papel:#E4E8D2;
   --glow: rgba(127,227,200,.14); --patina-op: .85;
 }
+[data-tema=natty] {
+  --bg:#010206; --txt:#E9E6F2; --txt2:#A3A0B8; --txt3:#625F78;
+  --acc:#F2D58F; --video:#9FDCF5; --audio:#C9BDF2; --rec:#FF5A6E;
+  --m1:#0d0f16; --m2:#2c303d; --m3:#171a24; --m4:#4b5163;
+  --gravado:#F2D58F; --esmalte:#05060b; --nixie:#9FDCF5;
+  --mostrador:#0a0c13; --tinta:#D9E4EE; --agulha:#F2D58F; --papel:#0e1018;
+  --placa-fonte:'Segoe UI',system-ui,sans-serif;
+  --osd:ui-monospace,'JetBrains Mono',Menlo,monospace; --fonte:'Segoe UI',system-ui,sans-serif; --glow: rgba(159,220,245,.16);
+}
 [data-tema=leica] {
   --bg:#0a0a0b; --txt:#EEEEEE; --txt2:#9b9b9f; --txt3:#66666a;
   --acc:#F2F2F2; --video:#D9D9DC; --audio:#9d9da2; --rec:#E4002B;
@@ -293,14 +302,14 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
 .fins .placas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 1100px) { .fins .placas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .fins .placas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fin { position: relative; padding: 9px 4px 8px; border-radius: 7px; font-size: 10.5px; line-height: 1.15; text-align: center; transition: transform .1s, filter .2s; color: #2a1a05; font-weight: 700; }
+.fin { position: relative; padding: 9px 4px 8px; border-radius: 7px; font-size: 10.5px; line-height: 1.15; text-align: center; transition: transform .1s, filter .2s; color: var(--gravado); font-weight: 700; }
 .fin small { display: block; font-size: 17px; margin-bottom: 3px; }
-.fin[aria-pressed=false] { filter: brightness(.78) saturate(.85); }
+.fin[aria-pressed=false] { opacity: .88; }
 .fin[aria-pressed=true] { transform: translateY(2px); box-shadow: inset 0 3px 6px rgba(0,0,0,.55), 0 0 0 2px var(--acc), 0 0 18px var(--glow); }
 .fin-desc { font-family: var(--osd); font-size: 12px; color: var(--txt2); letter-spacing: .06em; min-height: 18px; }
 .fin-desc b { color: var(--acc); font-weight: 400; }
 .chaves.ouco { margin-top: 10px; }
-.engrenagem-btn { width: 34px; height: 34px; border-radius: 50%; font-size: 17px; color: #2a1a05; }
+.engrenagem-btn { width: 34px; height: 34px; border-radius: 50%; font-size: 17px; color: var(--gravado); }
 dialog#ajustes { border: 0; padding: 0; background: transparent; max-width: min(560px, 94vw); width: 100%; }
 dialog#ajustes::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3px); }
 .aj { position: relative; border-radius: 18px; padding: 16px; }
@@ -311,7 +320,7 @@ dialog#ajustes::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3p
 .aj .lampada { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; flex: none; }
 .aj .lampada.ok { background: #8fe3b0; box-shadow: 0 0 8px #8fe3b0; } .aj .lampada.aviso { background: var(--rec); box-shadow: 0 0 8px var(--rec); }
 .aj select { background: rgba(0,0,0,.4); color: #ECEAF4; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 5px 8px; font: inherit; }
-.aj .fechar { justify-self: end; padding: 8px 18px; color: #2a1a05; font-weight: 700; }
+.aj .fechar { justify-self: end; padding: 8px 18px; color: var(--gravado); font-weight: 700; }
 .ferram { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 .ferram .chip2 { font-family: var(--osd); font-size: 11px; letter-spacing: .1em; padding: 5px 13px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--txt) 25%, transparent); color: var(--txt2); }
 .ferram .chip2[aria-pressed=true] { background: var(--acc); color: var(--bg); border-color: var(--acc); }
@@ -451,7 +460,7 @@ dialog#ajustes::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3p
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body data-tema="latao">
+<body data-tema="natty">
 
 <header class="topo">
   <div class="marca metal gravado" style="font-size:16px">NattyScope<small>ela ouve e vê</small><i class="reb a" style="left:5px;top:5px;width:6px;height:6px"></i><i class="reb d" style="right:5px;bottom:5px;width:6px;height:6px"></i></div>
@@ -613,7 +622,7 @@ dialog#ajustes::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3p
   <div><h3>Dados e login</h3>
     <div class="linha"><span>Pasta das transcrições</span><span>~/Natty/transcricoes</span></div>
     <div class="linha"><span>Login do YouTube pelo navegador</span><span><select><option>nenhum</option><option>Firefox</option><option>Chrome</option></select></span></div>
-    <div class="linha"><span>Tema padrão</span><span>Latão steampunk</span></div></div>
+    <div class="linha"><span>Tema padrão</span><span>Natty (escuro)</span></div></div>
   <button class="plaquinha metal gravado fechar" id="fecha-aj">Fechar</button>
 </div></div></dialog>
 
@@ -636,6 +645,8 @@ $$('.maq, .moldura, .deck, .exportar').forEach(el => { if (!el.querySelector(':s
 
 /* ---------------- temas ---------------- */
 const TEMAS = [
+  ['natty', 'Natty (escuro)', 'a paleta dela: preto profundo, dourado, azul-gelo e lilás', 'conic-gradient(#F2D58F,#010206,#9FDCF5,#C9BDF2,#F2D58F)'],
+  ['leica', 'Leica', 'prata escovada, preto fosco e o ponto vermelho', 'linear-gradient(135deg,#fff,#8d8e93 50%,#E4002B 51% 70%,#0a0a0b 71%)'],
   ['latao', 'Latão steampunk', 'a Natty · latão polido, nixie âmbar, ponteiros e engrenagens', 'conic-gradient(#fff0b8,#d9b055,#98702a,#fff0b8)'],
   ['patina', 'Cobre e pátina', 'cobre envelhecido com verdigris e vapor azul-esverdeado', 'conic-gradient(#f6c19b,#cd8250,#8c5230,#7FE3C8,#f6c19b)'],
   ['perola', 'Pérola', 'o cabelo dela: pérola, rosa, lilás e azul-claro, com tubos azul-gelo', 'conic-gradient(#fff,#ffd3ea,#b6a2ec,#8fd3f0,#fff)'],
@@ -643,7 +654,6 @@ const TEMAS = [
   ['nautilus', 'Nautilus', 'submarino: aço naval azulado e lâmpadas âmbar', 'linear-gradient(135deg,#d6eaf4,#8aa2b0 50%,#E8B65A 51% 70%,#1b2933 71%)'],
   ['decor', 'Art déco', 'ouro, esmeralda e raios de sol dos anos 20', 'conic-gradient(#fff4c8,#e6c35c,#04120e,#5FE0B0,#fff4c8)'],
   ['daguer', 'Daguerreótipo', 'prata sobre sépia, como a primeira fotografia (1839)', 'linear-gradient(135deg,#f6f1e4,#8c8372 55%,#2a2218 56%)'],
-  ['leica', 'Leica', 'prata escovada, preto fosco e o ponto vermelho', 'linear-gradient(135deg,#fff,#8d8e93 50%,#E4002B 51% 70%,#0a0a0b 71%)'],
   ['polaroid', 'Polaroid', 'plástico creme, tubos laranja e faixa arco-íris', 'linear-gradient(135deg,#E8453C 0 25%,#F6A623 25% 50%,#4DB36A 50% 75%,#3AA5D9 75%)'],
   ['super8', 'Super 8', 'bronze escuro, âmbar e grão de filme caseiro', 'linear-gradient(135deg,#FFB347,#a8774a 55%,#140C07 56%)'],
   ['noturna', 'Visão noturna', 'binóculo militar: verde fosforescente e scanlines', 'radial-gradient(circle,#7CFF6B 0 35%,#010401 36%)'],
@@ -961,14 +971,14 @@ $('#b-perg').onclick = () => { const q = $('#q').value.trim() || 'qual era a mar
 let cmpOn = false, cmp = [];
 $('#b-cmp').onclick = () => { cmpOn = !cmpOn; cmp = []; $('#b-cmp').setAttribute('aria-pressed', cmpOn); estante(); };
 $('#b-juntar').onclick = () => dizer('pensando', 'Para juntar, escolha as gravações que são partes da mesma reunião.');
-function barraCmp() { const b = $('#cmp-bar'); b.hidden = !cmpOn; if (!cmpOn) return; b.innerHTML = cmp.length < 2 ? `Escolha ${2 - cmp.length} bobina${cmp.length < 1 ? 's' : ''} para comparar.` : `<b>${takes[cmp[0]].nome}</b> × <b>${takes[cmp[1]].nome}</b> <button class="plaquinha metal gravado" id="cmp-ok" style="padding:6px 14px;color:#2a1a05">Mandar ao Comparador</button>`; const ok = $('#cmp-ok'); if (ok) ok.onclick = () => dizer('pensando', 'Vou ler as duas e mostrar onde divergem.'); }
+function barraCmp() { const b = $('#cmp-bar'); b.hidden = !cmpOn; if (!cmpOn) return; b.innerHTML = cmp.length < 2 ? `Escolha ${2 - cmp.length} bobina${cmp.length < 1 ? 's' : ''} para comparar.` : `<b>${takes[cmp[0]].nome}</b> × <b>${takes[cmp[1]].nome}</b> <button class="plaquinha metal gravado" id="cmp-ok" style="padding:6px 14px;color:var(--gravado)">Mandar ao Comparador</button>`; const ok = $('#cmp-ok'); if (ok) ok.onclick = () => dizer('pensando', 'Vou ler as duas e mostrar onde divergem.'); }
 
 /* arte da Natty: tenta natty-scope.webp, depois .png, e por fim a imagem provisória */
 (function () { const img = $('#natty-arte'), fila = ['natty-scope.png']; img.onerror = () => { const p = fila.shift(); if (p) img.src = p; else $('#arte-natty').classList.add('vazio'); }; })();
 document.body.dataset.vista = 'captar';
 /* ---------------- início ---------------- */
-let salvo = 'latao'; try { salvo = localStorage.getItem('ns-tema-2') || 'latao'; } catch (e) { /* ok */ }
-tema(TEMAS.some(t => t[0] === salvo) ? salvo : 'latao');
+let salvo = 'natty'; try { salvo = localStorage.getItem('ns-tema-3') || 'natty'; } catch (e) { /* ok */ }
+tema(TEMAS.some(t => t[0] === salvo) ? salvo : 'natty');
 nixie($('#nixie'), '00:00:00'); nixie($('#nixie2'), '00:00:00'); estante(); ir(205, false); requestAnimationFrame(ciclo);
 </script>
 </body>
