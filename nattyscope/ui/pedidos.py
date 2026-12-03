@@ -43,3 +43,21 @@ def registrar(pasta, agentes, objetivo: str = "", agora=time.time) -> list:
     pedidos += [{"agente": a, "objetivo": objetivo, "pedido_em": quando, "estado": PENDENTE} for a in validos]
     arquivo.write_text(json.dumps(pedidos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return validos
+
+
+def marcar_feito(pasta, agente: str, arquivo: str = "") -> int:
+    """Troca para `feito` os pedidos pendentes do agente (e anota o arquivo escrito). Devolve quantos."""
+    caminho = Path(pasta) / ARQUIVO
+    if not caminho.is_file():
+        return 0
+    lista = json.loads(caminho.read_text(encoding="utf-8"))
+    n = 0
+    for p in lista:
+        if p.get("agente") == agente and p.get("estado") == PENDENTE:
+            p["estado"] = FEITO
+            if arquivo:
+                p["arquivo"] = arquivo
+            n += 1
+    if n:
+        caminho.write_text(json.dumps(lista, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return n

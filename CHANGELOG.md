@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.23.0 — 2026-12-03
+
+- **Agentes pelo Benjamim** (gateway de agentes, o mesmo da Natty Fit): nos Ajustes, "IA da Natty" ganhou o Benjamim, com
+  fila de reserva (Claude Code, depois Codex, depois OpenCode; se um falha por cota, login ou queda, o próximo assume;
+  a ordem é sua). O Benjamim deste PC liga sozinho (`nattyscope/ui/benjamim_local.py`, só em 127.0.0.1, token novo a
+  cada vez, só enxerga a pasta das transcrições); também dá para apontar para um já rodando.
+- O agente só lê e escreve arquivo **dentro da pasta do vídeo** (e lê `.claude/agents/`). Terminal, rede e qualquer
+  ferramenta que a Natty não consiga conferir são recusados, e "sempre permitir" nunca é escolhido
+  (`frontend/src/benjamim/permissao.ts`).
+- Rotas: `GET /api/video/<pasta>/briefing`, `POST /api/video/<pasta>/concluido`, `GET /api/benjamim`,
+  `POST /api/benjamim/ligar` e `/desligar`. Sem o Benjamim ligado, tudo continua como antes (`claude -p`).
+- O Tradutor segue só pelo Claude Code do PC (precisa do terminal para `nattyscope traduzir`).
+- Para embutir o servidor: `node scripts/embutir-benjamim.mjs` (gera `nattyscope/ui/recursos/benjamim.mjs`, fora do git).
+- 635 testes Python (14 novos) e 30 da interface.
+
 ## 0.22.0 — 2026-12-03
 
 - **Interface nova** (`frontend/`, React + TypeScript + Vite, o build vai pra `nattyscope/ui/web/`): a "máquina de

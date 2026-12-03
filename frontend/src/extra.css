@@ -16,3 +16,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 /* a legenda da Natty é fixa embaixo: deixa espaço pra ela não cobrir a última linha */
 main { padding-bottom: 96px; }
+
+/* o reset zera a margem automática do <dialog>: sem ela ele gruda no canto */
+dialog#ajustes { margin: auto; max-height: 92vh; overflow: auto; }

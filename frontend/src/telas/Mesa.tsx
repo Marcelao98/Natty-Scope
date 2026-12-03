@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
+import { pedirAgentes } from '../benjamim/pedir'
 import { Fita } from '../aparelhos/Fita'
 import { Nixie } from '../aparelhos/Nixie'
 import { Rebites } from '../aparelhos/Rebites'
@@ -103,8 +104,9 @@ export function Mesa({ slug, inicio, voltar, atualizar }: Props) {
     if (!ids.length) { falar('parada', 'Marque pelo menos um agente, mestre.'); return }
     try {
       const trecho = objetivoDoTrecho(ms, selIn, selOut)
-      await api.pedirAgentes(slug, ids, trecho)
-      falar('pensando', `Pedido anotado${trecho ? ` (${trecho})` : ''}, mestre.`)
+      falar('pensando', 'Chamando os agentes, mestre.')
+      const r = await pedirAgentes(slug, ids, trecho)
+      falar('parada', `Pronto, mestre: ${r.mensagem}.`)
       atualizar()
     } catch (e) { falar('parada', `Não consegui pedir: ${e instanceof Error ? e.message : String(e)}`) }
   }

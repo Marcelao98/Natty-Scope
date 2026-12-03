@@ -22,7 +22,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from .. import buscar as _buscar
 from . import fila as _fila
-from . import biblioteca, claude, gravador as _gravador, pedidos, prompts, revisao, runner, saude, terminal
+from . import benjamim as _benjamim, benjamim_local, biblioteca, claude, gravador as _gravador, pedidos, prompts, revisao, runner, saude, terminal
 
 ESTATICOS = Path(__file__).parent / "static"        # a interface antiga (abre com /?ui=antiga)
 WEB = Path(__file__).parent / "web"                  # a interface nova (React), feita por `npm run build` em frontend/
@@ -67,15 +67,20 @@ class Servidor(ThreadingHTTPServer):
         except OSError:
             pass
 
-    def __init__(self, endereco, raiz, fila, token=None, uploads=None, handler=None, gravador=None):
+    def __init__(self, endereco, raiz, fila, token=None, uploads=None, handler=None, gravador=None, benjamim=None):
         super().__init__(endereco, handler or Handler)
         self.raiz = Path(raiz)
+        self.benjamim = benjamim or benjamim_local.Benjamim(self.raiz)
         self.fila = fila
         # as gravações ficam ao lado das transcrições (gravacoes/ e transcricoes/), como na CLI
         self.gravador = gravador or _gravador.Gravador(self.raiz.resolve().parent / "gravacoes", fila)
         self.token = token or secrets.token_urlsafe(18)
         self.uploads = Path(uploads) if uploads else Path(tempfile.gettempdir()) / "nattyscope-uploads"
         self.uploads.mkdir(parents=True, exist_ok=True)
+
+    def server_close(self):
+        self.benjamim.desligar()   # o Benjamim embutido não sobrevive ao painel
+        super().server_close()
 
     @property
     def url(self) -> str:
@@ -235,6 +240,13 @@ class Handler(BaseHTTPRequestHandler):
             return
         if metodo == "GET" and p[0] == "arquivo" and len(p) == 3:
             return self._arquivo(biblioteca.arquivo_gerado(s.raiz, p[1], p[2]), nome=p[2])
+        if metodo == "GET" and p == ["benjamim"]:
+            return self._json(s.benjamim.estado())
+        if metodo == "POST" and p == ["benjamim", "ligar"]:
+            return self._json(s.benjamim.ligar())
+        if metodo == "POST" and p == ["benjamim", "desligar"]:
+            s.benjamim.desligar()
+            return self._json(s.benjamim.estado())
         if metodo == "GET" and p == ["agentes"]:
             return self._json({"claude": bool(claude.achar()), "lista": pedidos.lista()})
         if metodo == "GET" and p == ["gravacao"]:
@@ -257,6 +269,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"prompt": prompts.montar(tipo, titulo, texto, origem, foco), "aviso": prompts.AVISO})
             except KeyError:
                 raise ValueError("Tipo de prompt desconhecido.")
+        if metodo == "GET" and p[0] == "video" and len(p) == 3 and p[2] == "briefing":
+            q = self._consulta()
+            return self._json(_benjamim.briefing(s.raiz, p[1], (q.get("agente") or [""])[0], (q.get("objetivo") or [""])[0]))
+        if metodo == "POST" and p[0] == "video" and len(p) == 3 and p[2] == "concluido":
+            c = self._corpo_json()
+            return self._json({"marcados": _benjamim.concluir(s.raiz, p[1], str(c.get("agente") or ""), str(c.get("arquivo") or ""))})
         if metodo == "POST" and p[0] == "video" and len(p) == 3 and p[2] == "corrigir":
             c = self._corpo_json()
             return self._json(revisao.corrigir(s.raiz, p[1], c.get("errado"), c.get("certo"), bool(c.get("guardar"))))

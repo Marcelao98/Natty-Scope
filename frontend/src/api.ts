@@ -38,6 +38,13 @@ export const api = {
   repetir: (id: string) => post<{ ok: boolean; id: string | null }>(`trabalhos/${id}/repetir`),
   pedirAgentes: (slug: string, agentes: string[], objetivo: string, formatos?: string[]) =>
     post<{ anotados: string[]; claude: boolean }>(`video/${encodeURIComponent(slug)}/agentes`, { agentes, objetivo, formatos }),
+  benjamim: () => chamar<EstadoBenjamim>('benjamim'),
+  ligarBenjamim: () => post<EstadoBenjamim>('benjamim/ligar'),
+  briefing: (slug: string, agente: string, objetivo: string) =>
+    chamar<{ agente: string; nome: string; pasta: string; saida: string; prompt: string; leitura_extra: string[] }>(
+      `video/${encodeURIComponent(slug)}/briefing?agente=${encodeURIComponent(agente)}&objetivo=${encodeURIComponent(objetivo)}`),
+  concluido: (slug: string, agente: string, arquivo: string) =>
+    post<{ marcados: number }>(`video/${encodeURIComponent(slug)}/concluido`, { agente, arquivo }),
   slides: (slug: string) => post<{ gerados: string[] }>(`video/${encodeURIComponent(slug)}/slides`),
   nomes: (slug: string, nomes: Record<string, string>) => post<{ nomes: Record<string, string> }>(`video/${encodeURIComponent(slug)}/nomes`, { nomes }),
   corrigir: (slug: string, errado: string, certo: string, guardar: boolean) =>
@@ -69,3 +76,5 @@ export function assinarEventos(aoTrabalho: (t: Trabalho) => void): () => void {
   }
   return () => origem.close()
 }
+
+export interface EstadoBenjamim { ligado: boolean; url: string; token: string; agentes: { id: string; label: string }[]; erro: string }

@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { api } from '../api'
+import { pedirAgentes } from '../benjamim/pedir'
 import { IDIOMAS } from '../captura'
 import { useNatty } from '../natty'
 import type { Take } from '../takes'
@@ -91,8 +92,9 @@ export function Estante({ takes, abrir, atualizar, videosProntos }: Props) {
     if (!take?.slug) return
     try {
       const objetivo = agente.id === 'tradutor' ? `traduzir para ${IDIOMAS.find(([c]) => c === idioma)?.[1] ?? idioma}` : ''
-      await api.pedirAgentes(take.slug, [agente.id], objetivo)
-      falar('pensando', `Pedido anotado para o ${agente.nome}, mestre.`)
+      falar('pensando', `Chamando o ${agente.nome}, mestre.`)
+      const r = await pedirAgentes(take.slug, [agente.id], objetivo)
+      falar('parada', `Pronto, mestre: ${r.mensagem}.`)
       setMenu(false)
       atualizar()
     } catch (e) { falar('parada', `Não consegui pedir: ${e instanceof Error ? e.message : String(e)}`) }

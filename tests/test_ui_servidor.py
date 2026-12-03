@@ -320,3 +320,26 @@ class TestInterfaceNova(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestBenjamimNaApi(Base):
+    _video = TestRevisaoNaApi._video
+
+    def test_briefing_e_concluido_do_agente(self):
+        self._video()
+        codigo, corpo = self.chamar("/api/video/aula/briefing?agente=escrivao&objetivo=prazos")
+        b = json.loads(corpo)
+        self.assertEqual((codigo, b["saida"]), (200, "pontos-chave-prazos.md"))
+        self.assertIn(str((self.raiz / "aula").resolve()), b["prompt"])
+        r = json.loads(self.chamar("/api/video/aula/concluido", {"agente": "escrivao", "arquivo": b["saida"]})[1])
+        self.assertEqual(r["marcados"], 1)
+
+    def test_briefing_recusa_tradutor_com_mensagem(self):
+        self._video()
+        codigo, corpo = self.chamar("/api/video/aula/briefing?agente=tradutor")
+        self.assertEqual(codigo, 400)
+        self.assertIn("terminal", json.loads(corpo)["erro"])
+
+    def test_estado_do_benjamim_embutido_nao_liga_nada_sozinho(self):
+        e = json.loads(self.chamar("/api/benjamim")[1])
+        self.assertEqual((e["ligado"], e["token"], e["url"]), (False, "", ""))
