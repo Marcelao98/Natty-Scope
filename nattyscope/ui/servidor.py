@@ -24,7 +24,8 @@ from .. import buscar as _buscar
 from . import fila as _fila
 from . import biblioteca, claude, gravador as _gravador, pedidos, prompts, revisao, runner, saude, terminal
 
-ESTATICOS = Path(__file__).parent / "static"
+ESTATICOS = Path(__file__).parent / "static"        # a interface antiga (abre com /?ui=antiga)
+WEB = Path(__file__).parent / "web"                  # a interface nova (React), feita por `npm run build` em frontend/
 UPLOAD_MAX = 8 * 1024 ** 3
 CORPO_JSON_MAX = 1024 * 1024
 RE_NOME = re.compile(r"[^\w.\- ]+")
@@ -169,6 +170,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if metodo == "GET" and (caminho == "/" or caminho.startswith("/static/")):
                 return self._estatico(caminho)
+            if metodo == "GET" and self._web(caminho):
+                return
             if not caminho.startswith("/api/"):
                 return self._erro(404, "Não achei.")
             if not self._token_ok():
@@ -186,11 +189,27 @@ class Handler(BaseHTTPRequestHandler):
             self._erro(500, f"Erro interno: {e}")
 
     def _estatico(self, caminho: str) -> None:
+        if caminho == "/" and self._usa_web():
+            return self._arquivo(WEB / "index.html")
         nome = "index.html" if caminho == "/" else caminho[len("/static/"):]
         alvo = (ESTATICOS / nome).resolve()
         if ESTATICOS.resolve() not in alvo.parents or not alvo.is_file():
             return self._erro(404, "Não achei.")
         self._arquivo(alvo)
+
+    def _usa_web(self) -> bool:
+        """A interface nova, se ela foi construída e a pessoa não pediu a antiga (`/?ui=antiga`)."""
+        return (WEB / "index.html").is_file() and (self._consulta().get("ui") or [""])[0] != "antiga"
+
+    def _web(self, caminho: str) -> bool:
+        """Arquivos da interface nova (/assets/..., a arte da Natty). Devolve False se não é um deles."""
+        if not (WEB / "index.html").is_file() or caminho.startswith("/api/"):
+            return False
+        alvo = (WEB / caminho.lstrip("/")).resolve()
+        if WEB.resolve() not in alvo.parents or not alvo.is_file():
+            return False
+        self._arquivo(alvo)
+        return True
 
     def _api(self, metodo: str, p: list) -> None:
         s = self.server
@@ -226,6 +245,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(s.gravador.parar())
         if metodo == "GET" and p == ["prompts"]:
             return self._json(prompts.tipos())
+        if metodo == "GET" and p[0] == "video" and len(p) == 3 and p[2] == "visual":
+            return self._json(biblioteca.visual(s.raiz, p[1]))
+        if metodo == "GET" and p[0] == "video" and len(p) == 4 and p[2] == "frame":
+            return self._arquivo(biblioteca.frame(s.raiz, p[1], p[3]))
         if metodo == "GET" and p[0] == "video" and len(p) == 3 and p[2] == "prompt":
             tipo = (self._consulta().get("tipo") or [""])[0]
             foco = (self._consulta().get("foco") or [""])[0]

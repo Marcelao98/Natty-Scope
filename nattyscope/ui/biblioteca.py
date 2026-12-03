@@ -164,3 +164,27 @@ def arquivo_gerado(raiz, slug: str, nome: str) -> Path:
     if nome not in gerados(pasta):
         raise NaoAchei(nome)
     return pasta / nome
+
+
+def visual(raiz, slug: str) -> list:
+    """As telas lidas da gravação (visual.json) em [{inicio, fim, texto, frame}]; vazio se a pasta não tem visual."""
+    pasta = pasta_de(raiz, slug)
+    dados = _json(pasta / "visual.json")
+    eventos = dados.get("eventos") if isinstance(dados, dict) else None
+    saida = []
+    for e in eventos if isinstance(eventos, list) else []:
+        if not isinstance(e, dict) or e.get("tipo") == "movimento":
+            continue
+        frame = Path(str(e.get("frame") or "")).name or None
+        saida.append({"inicio": e.get("inicio") or 0, "fim": e.get("fim") or 0, "texto": str(e.get("texto") or ""), "frame": frame})
+    return sorted(saida, key=lambda x: x["inicio"])
+
+
+def frame(raiz, slug: str, nome: str) -> Path:
+    """Um print da pasta `frames/`. Só o nome do arquivo, nunca um caminho."""
+    if not nome or nome != Path(nome).name or nome.startswith("."):
+        raise NaoAchei(nome)
+    alvo = pasta_de(raiz, slug) / "frames" / nome
+    if not alvo.is_file():
+        raise NaoAchei(nome)
+    return alvo

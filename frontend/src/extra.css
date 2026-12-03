@@ -1,0 +1,18 @@
+/* Acertos que só existem na versão com dados de verdade (o estilo.css veio do mockup). */
+.print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #05060b; }
+.vazia { max-width: 560px; margin: 12vh auto; text-align: center; display: grid; gap: 12px; padding: 0 18px; }
+.vazia h2 { font-size: 26px; }
+.vazia p { color: var(--txt2); }
+.idioma { font-family: var(--osd); font-size: 11px; letter-spacing: .1em; color: var(--txt3); display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.idioma select, .menu-agentes select { background: rgba(0,0,0,.4); color: var(--txt); border: 1px solid color-mix(in srgb, var(--txt) 25%, transparent); border-radius: 6px; padding: 3px 6px; font: inherit; }
+.menu-agentes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+.baixar { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; }
+.baixar .chip { text-decoration: none; font-size: 11px; }
+.chip2:disabled { opacity: .4; cursor: not-allowed; }
+.vista { display: none; }
+.vista.ativa { display: block; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role=button]:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+/* a legenda da Natty é fixa embaixo: deixa espaço pra ela não cobrir a última linha */
+main { padding-bottom: 96px; }

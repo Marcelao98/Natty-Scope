@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.22.0 — 2026-12-03
+
+- **Interface nova** (`frontend/`, React + TypeScript + Vite, o build vai pra `nattyscope/ui/web/`): a "máquina de
+  gravar" da Natty, com tela de boas-vindas, Captar (① de onde vem, ② o que fazer, alavanca, ponteiros e tubos
+  nixie reais), Estante (bobinas, busca, perguntar, comparar), Mesa (fala, prints da tela, renomear pessoas,
+  corrigir trechos duvidosos, linha do tempo) e 13 temas (padrão: Natty escuro). `nattyscope ui?ui=antiga`
+  abre a interface antiga.
+- Rotas novas: `GET /api/video/<pasta>/visual` e `/api/video/<pasta>/frame/<nome>`.
+- Para mexer na interface: `cd frontend && npm install && npm run build`.
+
 ## 0.21.0 — 2026-12-03
 
 - **A Vatty virou NattyScope.** Só nomes, nada de comportamento: o pacote é `nattyscope`, o comando é `nattyscope`

@@ -82,5 +82,33 @@ class TestGerados(unittest.TestCase):
                 b.arquivo_gerado(d, "aula", "segredo.txt")
 
 
+class TestVisualEFrames(unittest.TestCase):
+    def test_visual_lista_as_telas_em_ordem_sem_o_movimento(self):
+        with tempfile.TemporaryDirectory() as d:
+            pasta = criar(d, "aula")
+            (pasta / "visual.json").write_text(json.dumps({"eventos": [
+                {"tipo": "tela", "inicio": 30, "fim": 40, "texto": "Segunda", "frame": "frames/0002.jpg"},
+                {"tipo": "movimento", "inicio": 10, "fim": 12},
+                {"tipo": "tela", "inicio": 0, "fim": 30, "texto": "Primeira", "frame": "frames/0001.jpg"}]}))
+            telas = b.visual(d, "aula")
+            self.assertEqual([t["texto"] for t in telas], ["Primeira", "Segunda"])
+            self.assertEqual(telas[0]["frame"], "0001.jpg")
+
+    def test_pasta_sem_visual_devolve_lista_vazia(self):
+        with tempfile.TemporaryDirectory() as d:
+            criar(d, "aula")
+            self.assertEqual(b.visual(d, "aula"), [])
+
+    def test_frame_so_aceita_nome_de_arquivo_que_existe(self):
+        with tempfile.TemporaryDirectory() as d:
+            pasta = criar(d, "aula")
+            (pasta / "frames").mkdir()
+            (pasta / "frames" / "0001.jpg").write_bytes(b"x")
+            self.assertEqual(b.frame(d, "aula", "0001.jpg").name, "0001.jpg")
+            for ruim in ("../fonte.json", "..", "", "nao-existe.jpg", ".oculto"):
+                with self.assertRaises(b.NaoAchei):
+                    b.frame(d, "aula", ruim)
+
+
 if __name__ == "__main__":
     unittest.main()

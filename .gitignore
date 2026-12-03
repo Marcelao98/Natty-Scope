@@ -9,3 +9,5 @@ exemplos/**/*.pptx
 exemplos/**/*.pdf
 exemplos/**/Freddy-apresentacao.*
 exemplos/**/nattyscope-gerado.*
+
+frontend/node_modules/

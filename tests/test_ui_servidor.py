@@ -283,5 +283,40 @@ class TestTerminal(unittest.TestCase):
         self.assertEqual((r["codigo"], len(r["saida"])), (0, terminal.SAIDA_MAX))
 
 
+class TestInterfaceNova(Base):
+    def _web(self):
+        web = Path(self.tmp.name) / "web"
+        (web / "assets").mkdir(parents=True)
+        (web / "index.html").write_text("<title>NOVA</title>", encoding="utf-8")
+        (web / "assets" / "app.js").write_text("// js", encoding="utf-8")
+        return web
+
+    def test_a_pagina_inicial_e_a_nova_quando_ela_foi_construida(self):
+        with mock.patch.object(servidor, "WEB", self._web()):
+            self.assertIn(b"NOVA", self.chamar("/", token=None)[1])
+            self.assertEqual(self.chamar("/assets/app.js", token=None)[0], 200)
+
+    def test_a_antiga_continua_acessivel_e_e_a_padrao_sem_o_build(self):
+        with mock.patch.object(servidor, "WEB", self._web()):
+            self.assertNotIn(b"NOVA", self.chamar("/?ui=antiga", token=None)[1])
+        with mock.patch.object(servidor, "WEB", Path(self.tmp.name) / "nao-existe"):
+            self.assertNotIn(b"NOVA", self.chamar("/", token=None)[1])
+            self.assertEqual(self.chamar("/assets/app.js", token=None)[0], 404)
+
+    def test_a_interface_nova_nao_sai_da_pasta_dela(self):
+        with mock.patch.object(servidor, "WEB", self._web()):
+            self.assertEqual(self.chamar("/assets/%2e%2e/%2e%2e/servidor.py", token=None)[0], 404)
+
+    def test_telas_e_prints_do_video(self):
+        pasta = self.raiz / "aula"
+        (pasta / "frames").mkdir(parents=True)
+        (pasta / "transcricao.json").write_text("{}", encoding="utf-8")
+        (pasta / "visual.json").write_text(json.dumps({"eventos": [{"tipo": "tela", "inicio": 1, "fim": 5, "texto": "Oi", "frame": "frames/0001.jpg"}]}), encoding="utf-8")
+        (pasta / "frames" / "0001.jpg").write_bytes(b"jpg")
+        self.assertEqual(json.loads(self.chamar("/api/video/aula/visual")[1])[0]["frame"], "0001.jpg")
+        self.assertEqual(self.chamar("/api/video/aula/frame/0001.jpg")[1], b"jpg")
+        self.assertEqual(self.chamar("/api/video/aula/frame/..%2Ftranscricao.json")[0], 404)
+
+
 if __name__ == "__main__":
     unittest.main()
