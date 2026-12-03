@@ -15,6 +15,10 @@ describe('permissão do agente', () => {
     expect(decidir({ toolCall: { kind: 'edit', locations: [{ path: '/dados/transcricoes/aula/ata-geral.md' }] } }, zonas).permitir).toBe(true)
     expect(decidir({ toolCall: { kind: 'read', rawInput: { file_path: '/proj/.claude/agents/escrivao.md' } } }, zonas).permitir).toBe(true)
   })
+  it('entende locations como lista de textos (formato do Benjamim)', () => {
+    expect(decidir({ toolCall: { kind: 'edit', locations: ['/dados/transcricoes/aula/x.md'] } }, zonas).permitir).toBe(true)
+    expect(decidir({ toolCall: { kind: 'edit', locations: ['/etc/passwd'] } }, zonas).permitir).toBe(false)
+  })
   it('recusa terminal, rede e escrita fora da pasta (inclusive em .claude/agents)', () => {
     expect(decidir({ toolCall: { kind: 'execute' } }, zonas).permitir).toBe(false)
     expect(decidir({ toolCall: { kind: 'other', name: 'WebFetch' } }, zonas).permitir).toBe(false)

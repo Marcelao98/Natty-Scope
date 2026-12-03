@@ -14,10 +14,10 @@ Em três etapas, na branch `claude/gracious-feynman-90y11a` (sem PR aberto, sem 
    A interface antiga fica em `/?ui=antiga`. Conferida no navegador contra um servidor real com dados de exemplo;
    **ainda não usada no dia a dia** (a gravação pelo painel novo só foi exercitada com o gravador de teste).
 3. **Benjamim** (0.23.0): agentes pelo gateway, com fila de reserva (Claude Code → Codex → OpenCode) e permissão só dentro
-   da pasta do vídeo. Código e fila testados com um Benjamim de mentira. **Nunca rodado contra o Benjamim de verdade**
-   (o repositório dele não estava acessível nesta sessão; o protocolo foi copiado da Natty Fit). A forma exata do pedido
-   de permissão (`toolCall`, `kind`, `locations`) é a do ACP: se o Benjamim mandar outra, a política recusa (falha segura)
-   e o agente não consegue escrever. Primeira coisa a testar: "Pedir à Natty" com o Benjamim ligado.
+   da pasta do vídeo. Conferido contra o **servidor real do Benjamim** (embutido por `scripts/embutir-benjamim.mjs`) com um agente
+   ACP de mentira: a escrita na pasta do vídeo passou; escrita fora dela e terminal foram recusados. O pedido de permissão do
+   Benjamim só traz título e opções; o que a ferramenta faz vem antes, no evento `tool_call` (a Natty junta os dois).
+   **Ainda não rodado com Claude Code, Codex ou OpenCode de verdade.** Primeira coisa a testar: "Pedir à Natty" com o Benjamim ligado.
 
 Ainda falta: o **modo de ver o vídeo/tela em tempo real** na escotilha da máquina (só desenhado como ideia).
 

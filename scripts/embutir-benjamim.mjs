@@ -28,7 +28,9 @@ try {
   }
   sh('pnpm install --frozen-lockfile', tmp);
   mkdirSync(dirname(saida), { recursive: true });
-  const { build } = await import('esbuild');
+  // o esbuild vem junto com o Vite da interface (cd frontend && npm install)
+  const { createRequire } = await import('node:module');
+  const { build } = createRequire(join(raiz, 'frontend/package.json'))('esbuild');
   await build({
     entryPoints: [join(tmp, 'packages/server/src/cli.ts')],
     absWorkingDir: join(tmp, 'packages/server'),

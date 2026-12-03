@@ -33,6 +33,8 @@ export class CerebroBenjamim implements Cerebro {
     const fecharSessao = () => { try { this.conexao.enviar({ type: 'session.close', sessionId: sid }) } catch { /* conexão já caiu */ } }
     return new Promise<string>((ok, erro) => {
       const textos = new Map<string, string>()
+      // o Benjamim só manda `title` e as opções no pedido; o que a ferramenta faz vem antes, no evento tool_call
+      const ferramentas = new Map<string, Record<string, unknown>>()
       let reqPrompt = ''
       const cancelar = () => { try { this.conexao.enviar({ type: 'prompt.cancel', sessionId: sid }) } catch { /* conexão já caiu */ } }
       const fim = (e?: Error) => {
@@ -51,9 +53,10 @@ export class CerebroBenjamim implements Cerebro {
         if (ev.sessionId !== sid) return
         switch (ev.type) {
           case 'message_delta': textos.set(ev.messageId, (textos.get(ev.messageId) ?? '') + ev.text); break
+          case 'tool_call': ferramentas.set(ev.toolCallId, ev); break
           case 'permission_request': {
             const opcoes = (ev.options ?? []) as { optionId: string; kind: string }[]
-            const v = decidir(ev as never, zonas)
+            const v = decidir({ toolCall: (ev.toolCallId && ferramentas.get(ev.toolCallId)) || { title: ev.title } }, zonas)
             if (!v.permitir) this.recusas.push(v.porque)
             const o = opcaoPara(v, opcoes)
             try {

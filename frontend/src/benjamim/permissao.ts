@@ -28,7 +28,10 @@ export function dentroDe(caminho: string, pasta: string): boolean {
 function caminhosDe(t: Record<string, unknown>): string[] {
   const achados: string[] = []
   const locais = t.locations
-  if (Array.isArray(locais)) for (const l of locais) if (l && typeof (l as { path?: unknown }).path === 'string') achados.push((l as { path: string }).path)
+  if (Array.isArray(locais)) for (const l of locais) {
+    if (typeof l === 'string') achados.push(l)   // formato do Benjamim: lista de caminhos
+    else if (l && typeof (l as { path?: unknown }).path === 'string') achados.push((l as { path: string }).path)
+  }
   const entrada = (t.rawInput ?? t.input) as Record<string, unknown> | undefined
   if (entrada && typeof entrada === 'object') {
     for (const k of ['file_path', 'path', 'filePath', 'notebook_path']) if (typeof entrada[k] === 'string') achados.push(entrada[k] as string)
@@ -42,7 +45,7 @@ export type Veredito = { permitir: true; porque: string } | { permitir: false; p
 export function decidir(pedido: PedidoPermissao, zonas: Zonas): Veredito {
   const t = (pedido.toolCall ?? pedido.tool ?? pedido) as Record<string, unknown>
   const tipo = String(t.kind ?? '').toLowerCase()
-  const nome = String(t.name ?? t.toolName ?? t.title ?? '')
+  const nome = String(t.name ?? t.toolName ?? t.title ?? '')   // o Benjamim manda `title`, `kind`, `rawInput` e `locations` no evento tool_call
   if (['execute', 'fetch', 'delete', 'move', 'switch_mode'].includes(tipo) || /bash|shell|terminal|webfetch|websearch|curl/i.test(nome)) {
     return { permitir: false, porque: 'terminal e rede não são permitidos' }
   }
