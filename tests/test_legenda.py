@@ -1,7 +1,7 @@
 import unittest
 
-from vatty import legenda
-from vatty.motor import Segmento
+from nattyscope import legenda
+from nattyscope.motor import Segmento
 
 # Imita a legenda automática do YouTube: linha "rolando", trechos de 10 ms
 # repetidos, tempos dentro da linha e marcas como [Música].

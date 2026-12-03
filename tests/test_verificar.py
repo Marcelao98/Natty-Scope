@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-from vatty import cli, verificar
+from nattyscope import cli, verificar
 
 FEDORA = {"so": "linux", "distro": "fedora", "versao": "44", "sessao": "wayland", "gerenciador": "dnf"}
 
@@ -96,7 +96,7 @@ class TestMain(unittest.TestCase):
         self.assertIn("ffmpeg", linhas[1])
 
     def test_cli_encaminha_verificar(self):
-        with mock.patch("vatty.verificar.main", return_value=0) as m:
+        with mock.patch("nattyscope.verificar.main", return_value=0) as m:
             self.assertEqual(cli.main(["verificar", "--instalar"]), 0)
         m.assert_called_once_with(["--instalar"])
 

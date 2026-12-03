@@ -17,10 +17,10 @@ from yt_dlp import YoutubeDL  # noqa: E402
 from yt_dlp.extractor import _extractors_context  # noqa: E402
 from yt_dlp.extractor.common import InfoExtractor  # noqa: E402
 
-from vatty import fonte  # noqa: E402
+from nattyscope import fonte  # noqa: E402
 
 LEITURAS = [0]
-PASTA_FONTES = Path(tempfile.mkdtemp(prefix="vatty-fontes-"))
+PASTA_FONTES = Path(tempfile.mkdtemp(prefix="nattyscope-fontes-"))
 (PASTA_FONTES / "a.m4a").write_bytes(b"audio")
 (PASTA_FONTES / "v.mp4").write_bytes(b"video")
 (PASTA_FONTES / "s.vtt").write_text("WEBVTT\n\n00:00.000 --> 00:01.000\nola\n", encoding="utf-8")

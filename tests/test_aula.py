@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from vatty import aula, ocr
+from nattyscope import aula, ocr
 
 
 def tela(valor):

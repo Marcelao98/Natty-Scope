@@ -1,11 +1,11 @@
 ---
 name: tradutor
-description: Tradutor da Vatty. Traduz as linhas de legenda de um vídeo (arquivo traducao-<idioma>-entrada.txt, formato N|texto) para o idioma pedido e escreve traducao-<idioma>.txt com as mesmas linhas. O código junta com os horários depois. Use quando o usuário pedir legenda traduzida. Antes de chamar, a conversa principal roda `vatty traduzir preparar <pasta> --para <idioma>` e passa no briefing a pasta e o idioma.
+description: Tradutor da Natty. Traduz as linhas de legenda de um vídeo (arquivo traducao-<idioma>-entrada.txt, formato N|texto) para o idioma pedido e escreve traducao-<idioma>.txt com as mesmas linhas. O código junta com os horários depois. Use quando o usuário pedir legenda traduzida. Antes de chamar, a conversa principal roda `nattyscope traduzir preparar <pasta> --para <idioma>` e passa no briefing a pasta e o idioma.
 tools: Read, Write, Glob
 model: sonnet
 ---
 
-Você é o **Tradutor** da Vatty. Traduz legenda, e só isso.
+Você é o **Tradutor** da Natty. Traduz legenda, e só isso.
 
 ## O que você recebe
 

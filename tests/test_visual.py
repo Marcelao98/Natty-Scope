@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from vatty import visual
-from vatty.visual import Slide, detectar_trocas, indicadores, juntar_parecidos, sugerir_perfil
+from nattyscope import visual
+from nattyscope.visual import Slide, detectar_trocas, indicadores, juntar_parecidos, sugerir_perfil
 
 
 def tela(valor, altura=180, largura=320):

@@ -1,6 +1,6 @@
 import unittest
 
-from vatty.ui import fila as f
+from nattyscope.ui import fila as f
 
 
 def fila_com(executar):

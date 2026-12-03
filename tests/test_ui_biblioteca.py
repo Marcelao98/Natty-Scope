@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty.ui import biblioteca as b
+from nattyscope.ui import biblioteca as b
 
 
 def criar(raiz, slug, texto="[00:05] oi mundo [?] tchau\n\n[01:10] fim\n", **extra):

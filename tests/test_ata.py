@@ -6,7 +6,7 @@ from pathlib import Path
 import io
 import json
 
-from vatty import ata, cli
+from nattyscope import ata, cli
 
 try:
     import docx

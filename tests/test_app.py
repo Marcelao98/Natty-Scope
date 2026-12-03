@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from vatty import app, aula
-from vatty.ocr import Leitura
+from nattyscope import app, aula
+from nattyscope.ocr import Leitura
 
 A = np.zeros((40, 64), dtype=np.uint8)
 B = np.full((40, 64), 200, dtype=np.uint8)

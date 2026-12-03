@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import buscar
+from nattyscope import buscar
 
 
 def _pasta(raiz: Path, nome: str, txt: str, fonte: dict | None = None) -> Path:

@@ -4,7 +4,7 @@ import unittest
 import urllib.request
 from pathlib import Path
 
-from vatty.ui import app
+from nattyscope.ui import app
 
 
 class TestApp(unittest.TestCase):

@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from vatty import glossario
-from vatty.motor import Segmento
+from nattyscope import glossario
+from nattyscope.motor import Segmento
 
 
 class TestLer(unittest.TestCase):
@@ -49,7 +49,7 @@ class TestAplicar(unittest.TestCase):
 
 class TestArquivoPadrao(unittest.TestCase):
     def test_variavel_de_ambiente_manda(self):
-        with mock.patch.dict(os.environ, {"VATTY_GLOSSARIO": "/tmp/x.txt"}):
+        with mock.patch.dict(os.environ, {"NATTYSCOPE_GLOSSARIO": "/tmp/x.txt"}):
             self.assertEqual(glossario.arquivo_padrao(), Path("/tmp/x.txt"))
 
 

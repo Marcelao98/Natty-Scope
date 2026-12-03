@@ -3,7 +3,7 @@ import json
 import unittest
 from types import SimpleNamespace
 
-from vatty.ui import claude
+from nattyscope.ui import claude
 
 
 class ProcFalso:

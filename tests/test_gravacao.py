@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from vatty import gravacao
-from vatty.motor import Resultado, Segmento
+from nattyscope import gravacao
+from nattyscope.motor import Resultado, Segmento
 
 
 class Relogio:

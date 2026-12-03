@@ -4,10 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import apresentacao as a
-from vatty import cli
+from nattyscope import apresentacao as a
+from nattyscope import cli
 
-ROTEIRO = """# Vatty: ouve e transforma
+ROTEIRO = """# Natty: ouve e transforma
 subtitulo: Tudo no seu PC.
 
 ## Como funciona
@@ -33,7 +33,7 @@ recorte: 90 0 20 50
 class TestLer(unittest.TestCase):
     def test_roteiro_vira_capa_e_slides(self):
         deck = a.ler(ROTEIRO)
-        self.assertEqual((deck["titulo"], deck["subtitulo"]), ("Vatty: ouve e transforma", "Tudo no seu PC."))
+        self.assertEqual((deck["titulo"], deck["subtitulo"]), ("Natty: ouve e transforma", "Tudo no seu PC."))
         self.assertEqual([s["tipo"] for s in deck["slides"]], ["passos", "imagem", "lista"])  # tipo desconhecido vira lista
         self.assertEqual(deck["slides"][1]["recorte"], (20, 10, 60, 80))
         self.assertEqual(deck["slides"][1]["notas"], "mostrar o REC")
@@ -102,7 +102,7 @@ class TestMontar(unittest.TestCase):
     def test_pptx_usa_marca_capa_e_cores_do_assunto(self):
         from PIL import Image
         from pptx import Presentation
-        from vatty import apresentacao_pptx as ap
+        from nattyscope import apresentacao_pptx as ap
         with tempfile.TemporaryDirectory() as d:
             pasta = Path(d)
             (pasta / "frames").mkdir()
@@ -114,9 +114,9 @@ class TestMontar(unittest.TestCase):
             capa = prs.slides[0].shapes
             textos = " ".join(f.text_frame.text for f in capa if f.has_text_frame)
             self.assertIn("Freddy", textos)
-            self.assertNotIn("Vatty ", textos + " ")
+            self.assertNotIn("Natty ", textos + " ")
             self.assertEqual(sum(1 for f in capa if f.shape_type == 13), 2)   # fundo + capa
-            self.assertEqual(ap.COR, ap.VATTY)                                # a paleta volta ao padrão depois
+            self.assertEqual(ap.COR, ap.NATTYSCOPE)                                # a paleta volta ao padrão depois
 
 
 class TestAssunto(unittest.TestCase):
@@ -130,7 +130,7 @@ class TestAssunto(unittest.TestCase):
 
     def test_sem_capa_nao_tem_arte_da_vatty_e_capa_vatty_tem(self):
         self.assertIsNone(a.ler(ROTEIRO)["capa"])
-        self.assertEqual(a.ler("# T\ncapa: vatty\n## S\n- x")["capa"]["caminho"], str(a.ARTE))
+        self.assertEqual(a.ler("# T\ncapa: nattyscope\n## S\n- x")["capa"]["caminho"], str(a.ARTE))
         self.assertIsNone(a.ler("# T\ncapa: nenhuma\n## S\n- x")["capa"])
 
     def test_capa_relativa_nao_sai_da_pasta_e_precisa_ser_imagem(self):
@@ -150,7 +150,7 @@ class TestAssunto(unittest.TestCase):
     def test_html_usa_a_marca_e_as_cores(self):
         doc = a.para_html(a.ler("# T\nmarca: Freddy\ncores: fundo #f5f5f7 texto #1e1e23 destaque #bf4a62\n## S\n- x"), ".")
         self.assertIn('<div class="direita">Freddy<br>', doc)
-        self.assertNotIn("Vatty", doc)
+        self.assertNotIn("Natty", doc)
         self.assertIn("--fundo:#f5f5f7", doc)
         self.assertIn("color-scheme:light", doc)
 
@@ -169,7 +169,7 @@ class TestFormatos(unittest.TestCase):
             chamadas.append((total, sorted(destinos), notas[2], titulo, "palco" in pagina))
             return [destinos[f] for f in sorted(destinos)]
         feitos = a.montar(self.pasta, formatos=("pdf", "pptx", "html"), renderizar=renderizar)
-        self.assertEqual(chamadas, [(4, ["pdf", "pptx"], "mostrar o REC", "Vatty: ouve e transforma", True)])
+        self.assertEqual(chamadas, [(4, ["pdf", "pptx"], "mostrar o REC", "Natty: ouve e transforma", True)])
         self.assertEqual({f.suffix for f in feitos}, {".html", ".pdf", ".pptx"})
 
     def test_sem_navegador_pptx_sai_editavel_e_pdf_da_erro(self):

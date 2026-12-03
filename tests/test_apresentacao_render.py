@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from vatty import apresentacao_render as r
+from nattyscope import apresentacao_render as r
 
 
 class TestNavegador(unittest.TestCase):

@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vatty"
-version = "0.20.2"
-description = "Vatty (Video Audio To Almost Everything): transforma vídeos, áudios e gravações em texto (legenda ou faster-whisper) e deixa agentes do Claude Code fazerem o resto. Filha do ouvido da Natty."
+name = "nattyscope"
+version = "0.21.0"
+description = "NattyScope (a Natty ouve e vê): transforma vídeos, áudios e gravações em texto (legenda ou faster-whisper) e deixa agentes do Claude Code fazerem o resto. Filha do ouvido da Natty."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14"
@@ -23,21 +23,23 @@ dependencies = [
 # Linux: o áudio vem do PipeWire pelo ffmpeg (nada a instalar aqui); o jeepney fala com o portal do
 # Wayland para gravar a tela.
 gravacao = ["pyaudiowpatch; sys_platform == 'win32'", "jeepney; sys_platform == 'linux'"]
-# Separação de falantes (--falantes e vatty perfil): `pip install -e ".[falantes]"`.
+# Separação de falantes (--falantes e nattyscope perfil): `pip install -e ".[falantes]"`.
 falantes = ["sherpa-onnx"]
-# Ata de reunião em .docx e .pdf (`vatty ata`): `pip install -e ".[ata]"`.
+# Ata de reunião em .docx e .pdf (`nattyscope ata`): `pip install -e ".[ata]"`.
 ata = ["python-docx", "reportlab"]
-# Apresentação em PowerPoint (`vatty apresentacao`, agente Apresentador): `pip install -e ".[apresentacao]"`.
+# Apresentação em PowerPoint (`nattyscope apresentacao`, agente Apresentador): `pip install -e ".[apresentacao]"`.
 apresentacao = ["python-pptx"]
 
 [project.scripts]
-vatty = "vatty.cli:main"
+nattyscope = "nattyscope.cli:main"
+# nome da época em que o programa era Vatty, para não quebrar scripts antigos
+vatty = "nattyscope.cli:main"
 # apelido antigo, para não quebrar o que já estava em uso
-ata = "vatty.cli:main"
+ata = "nattyscope.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["vatty*"]
+include = ["nattyscope*"]
 
-# A interface (`vatty ui`) leva junto a tela: HTML, CSS, JS e as imagens da Vatty.
+# A interface (`nattyscope ui`) leva junto a tela: HTML, CSS, JS e as imagens da NattyScope.
 [tool.setuptools.package-data]
-"vatty.ui" = ["static/*"]
+"nattyscope.ui" = ["static/*"]

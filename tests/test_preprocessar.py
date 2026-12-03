@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from vatty import audio, preprocessar
+from nattyscope import audio, preprocessar
 
 
 def _fala(nivel_voz=0.3, ruido=1e-4, ronco=0.0, segundos=8.0, estouro=False):

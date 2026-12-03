@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from vatty import ocr
+from nattyscope import ocr
 
 # Saída real do Tesseract 5 (`tesseract slide.png stdout -l eng tsv`), encurtada.
 TSV = "\n".join([

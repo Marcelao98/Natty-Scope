@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from vatty import motor
+from nattyscope import motor
 
 
 class ModeloDuble:

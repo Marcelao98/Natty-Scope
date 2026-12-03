@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import cartoes
+from nattyscope import cartoes
 
 MD = """## Derivadas
 P: O que é a derivada?

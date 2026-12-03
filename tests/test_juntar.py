@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from vatty import cli, gravacao, juntar
+from nattyscope import cli, gravacao, juntar
 
 
 class TestAtrasos(unittest.TestCase):
@@ -59,13 +59,13 @@ class TestComando(unittest.TestCase):
 
 class TestCli(unittest.TestCase):
     def test_cli_juntar_mostra_o_arquivo(self):
-        with mock.patch("vatty.juntar.juntar", return_value=Path("g/video.mp4")) as m, redirect_stdout(io.StringIO()) as out:
+        with mock.patch("nattyscope.juntar.juntar", return_value=Path("g/video.mp4")) as m, redirect_stdout(io.StringIO()) as out:
             self.assertEqual(cli.main(["juntar", "g"]), 0)
         m.assert_called_once_with(Path("g"))
         self.assertIn(f"Pronto para enviar: {Path('g/video.mp4')}", out.getvalue())   # \\ no Windows
 
     def test_cli_juntar_erro(self):
-        with mock.patch("vatty.juntar.juntar", side_effect=juntar.ErroJuntar("Não achei a pasta g.")), \
+        with mock.patch("nattyscope.juntar.juntar", side_effect=juntar.ErroJuntar("Não achei a pasta g.")), \
                 redirect_stderr(io.StringIO()) as err:
             self.assertEqual(cli.main(["juntar", "g"]), 1)
         self.assertIn("Não achei a pasta", err.getvalue())

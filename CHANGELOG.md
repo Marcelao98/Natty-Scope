@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.21.0 — 2026-12-03
+
+- **A Vatty virou NattyScope.** Só nomes, nada de comportamento: o pacote é `nattyscope`, o comando é `nattyscope`
+  (o `vatty` continua existindo como apelido, e o `ata` também), o painel abre pelo `abrir-nattyscope.sh` (ou `.bat`),
+  a skill de instalação é a `instalar-nattyscope`. Os agentes em `.claude/agents/` falam da Natty.
+- **Quem já usava não perde nada** (`nattyscope/compat.py`): as variáveis `VATTY_*` ainda valem (a `NATTYSCOPE_*`
+  vence se as duas existirem), e as pastas `~/.vatty` e `~/.cache/vatty` continuam sendo usadas enquanto a nova
+  não existir. Nada é copiado nem apagado sozinho: mova quando quiser.
+- Roteiros de apresentação antigos com `capa: vatty` ou `print: vatty` continuam valendo (agora também `natty` e
+  `nattyscope`).
+- Os textos antigos (CHANGELOG, `evolucao/`, `docs/testes-reais.md`) ficam como foram escritos.
+- 614 testes (4 novos, da compatibilidade).
+
 ## 0.20.2 — 2026-11-03
 
 - **Apresentação no visual "player", em PowerPoint, PDF ou página**: o deck do Apresentador ganhou o visual do

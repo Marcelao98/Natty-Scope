@@ -1,11 +1,11 @@
-# Fluxo da Vatty
+# Fluxo da NattyScope
 
 ```mermaid
 flowchart TD
     U[Usuário] --> V{Fonte}
     V -->|URL YouTube/TikTok| Y[fonte.py: lê o vídeo uma vez]
     V -->|Arquivo local| M
-    V -->|vatty gravar| G[gravacao.py: PC + microfone]
+    V -->|nattyscope gravar| G[gravacao.py: PC + microfone]
     G --> M
     Y --> L{Tem legenda?}
     L -->|sim| Q{Usuário aprova?}

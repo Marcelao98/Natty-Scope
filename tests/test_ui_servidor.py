@@ -7,8 +7,8 @@ import urllib.request
 from pathlib import Path
 from unittest import mock
 
-from vatty.ui import fila as f
-from vatty.ui import servidor, terminal
+from nattyscope.ui import fila as f
+from nattyscope.ui import servidor, terminal
 
 
 class Base(unittest.TestCase):
@@ -30,7 +30,7 @@ class Base(unittest.TestCase):
         dados = bruto if bruto is not None else (json.dumps(corpo).encode() if corpo is not None else None)
         req = urllib.request.Request(self.base + caminho, data=dados, method=metodo or ("POST" if dados is not None else "GET"))
         if token:
-            req.add_header("X-Vatty-Token", token)
+            req.add_header("X-Natty-Token", token)
         if host:
             req.add_header("Host", host)
         try:
@@ -54,7 +54,7 @@ class TestSeguranca(Base):
 
     def test_saude_lista_as_checagens(self):
         falso = [{"id": "ffmpeg", "nome": "ffmpeg", "ok": False, "nivel": "essencial", "ajuda": "instale"}]
-        with mock.patch("vatty.ui.saude.checar", return_value=falso):
+        with mock.patch("nattyscope.ui.saude.checar", return_value=falso):
             dados = json.loads(self.chamar("/api/saude")[1])
         self.assertEqual(dados, falso)
 
@@ -78,7 +78,7 @@ class TestTrabalhos(Base):
     def test_corpo_que_a_rota_nao_le_nao_sobra_na_conexao(self):
         import http.client
         con = http.client.HTTPConnection("127.0.0.1", self.srv.server_address[1], timeout=5)
-        cab = {"X-Vatty-Token": "segredo", "Content-Type": "application/json"}
+        cab = {"X-Natty-Token": "segredo", "Content-Type": "application/json"}
         con.request("POST", "/api/trabalhos/nao-existe/cancelar", body="{}", headers=cab)
         con.getresponse().read()
         con.request("GET", "/api/estado", headers=cab)  # mesma conexão: antes chegava como "{}GET" e dava 501
@@ -105,7 +105,7 @@ class TestTrabalhos(Base):
 
 class TestGravacaoNaApi(Base):
     def test_agentes_e_gravar_parar(self):
-        from vatty.ui import gravador
+        from nattyscope.ui import gravador
         from test_ui_gravador import ProcFalso
         proc = ProcFalso()
         self.srv.gravador = gravador.Gravador(Path(self.tmp.name) / "gravacoes", self.fila, popen=proc,
@@ -135,7 +135,7 @@ class TestRobustez(Base):
         self.assertIn("Não achei o arquivo nem entendi o link", json.loads(corpo)["recusados"][0]["erro"])
 
     def test_porta_ocupada_abre_noutra(self):
-        from vatty.ui import app
+        from nattyscope.ui import app
         portas = []
 
         class SrvFalso:
@@ -225,7 +225,7 @@ class TestSlidesNaApi(Base):
         self.assertFalse(json.loads(self.chamar("/api/video/aula")[1])["tem_visual"])
         self.assertEqual(self.chamar("/api/video/aula/slides", {})[0], 400)   # sem visual.json: erro legível
         (self.raiz / "aula" / "visual.json").write_text("{}")
-        with mock.patch("vatty.slides.gerar", return_value=[self.raiz / "aula" / "slides.html"]) as gerar:
+        with mock.patch("nattyscope.slides.gerar", return_value=[self.raiz / "aula" / "slides.html"]) as gerar:
             codigo, corpo = self.chamar("/api/video/aula/slides", {})
         self.assertEqual((codigo, json.loads(corpo)), (200, {"gerados": ["slides.html"]}))
         self.assertEqual(gerar.call_args[0][0], (self.raiz / "aula").resolve())
@@ -250,7 +250,7 @@ class TestAgentesNumVideoPronto(Base):
         r = json.loads(self.chamar("/api/video/aula/agentes", {"agentes": ["apresentador"], "formatos": ["pdf", "zzz", "pdf", "html"]})[1])
         self.assertEqual(self.fila.trabalho(r["trabalho"]["id"]).opcoes["formatos"], ["pdf", "html"])
         feito = self.raiz / "aula" / "apresentacao-x.pdf"
-        with mock.patch("vatty.apresentacao.montar", return_value=[feito]) as montar:
+        with mock.patch("nattyscope.apresentacao.montar", return_value=[feito]) as montar:
             codigo, corpo = self.chamar("/api/video/aula/apresentacao", {"formatos": ["pdf"]})
         self.assertEqual((codigo, json.loads(corpo)["gerados"]), (200, ["apresentacao-x.pdf"]))
         self.assertEqual(montar.call_args.kwargs["formatos"], ("pdf",))
@@ -269,7 +269,7 @@ class TestTerminal(unittest.TestCase):
             for ruim in ("rm -rf /", "ls", "python -c 1", "ata ../../etc", "buscar 'aberto"):
                 with self.assertRaises(terminal.ComandoInvalido):
                     terminal.montar(ruim, d)
-            argv = terminal.montar("vatty buscar margem", d)
+            argv = terminal.montar("nattyscope buscar margem", d)
             self.assertEqual(argv[3:5], ["buscar", "margem"])
             self.assertIn("--raiz", argv)
 

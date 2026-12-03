@@ -1,7 +1,7 @@
 import io
 import unittest
 
-from vatty import tela
+from nattyscope import tela
 
 
 class FfmpegFalso:
@@ -159,15 +159,15 @@ class TestLinux(unittest.TestCase):
 
     def test_wayland_vai_pelo_portal(self):
         from unittest import mock
-        from vatty import tela_portal
+        from nattyscope import tela_portal
         with mock.patch.object(tela_portal, "CapturaPortal", side_effect=tela_portal.ErroPortal("cancelado")):
             with self.assertRaisesRegex(tela.ErroTela, "cancelado"):
                 tela.abrir("g/tela.mp4", plataforma="linux", sessao="wayland")
 
     def test_portal_caminho_codificador_e_comando(self):
-        from vatty import tela_portal
-        self.assertEqual(tela_portal.caminho_pedido(":1.42", "vattyab"),
-                         "/org/freedesktop/portal/desktop/request/1_42/vattyab")
+        from nattyscope import tela_portal
+        self.assertEqual(tela_portal.caminho_pedido(":1.42", "nattyscopeab"),
+                         "/org/freedesktop/portal/desktop/request/1_42/nattyscopeab")
         self.assertEqual(tela_portal.escolher_codificador(lambda n: n == "openh264enc"), "openh264enc")
         self.assertIsNone(tela_portal.escolher_codificador(lambda n: False))
         from unittest import mock

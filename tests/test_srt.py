@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import srt
+from nattyscope import srt
 
 
 def seg(i, f, t, **extra):

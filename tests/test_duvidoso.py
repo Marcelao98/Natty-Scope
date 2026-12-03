@@ -1,8 +1,8 @@
 import unittest
 from types import SimpleNamespace
 
-from vatty import duvidoso
-from vatty.motor import Segmento
+from nattyscope import duvidoso
+from nattyscope.motor import Segmento
 
 
 class TestMotivo(unittest.TestCase):

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import cli, slides
+from nattyscope import cli, slides
 
 
 def _seg(inicio, texto, **extra):

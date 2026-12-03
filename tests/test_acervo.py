@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import acervo
+from nattyscope import acervo
 
 
 def video(raiz, slug, texto, **fonte):

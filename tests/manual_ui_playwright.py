@@ -3,7 +3,7 @@
 import json, sys, tempfile, threading, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from vatty.ui import app
+from nattyscope.ui import app
 from playwright.sync_api import sync_playwright
 
 tmp = Path(tempfile.mkdtemp()); raiz = tmp / "transcricoes"; raiz.mkdir()

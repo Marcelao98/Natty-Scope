@@ -1,8 +1,8 @@
 import unittest
 
-from vatty.motor import Segmento
-from vatty import texto
-from vatty.texto import DURACAO_MAX_PARAGRAFO_S, PAUSA_PARAGRAFO_S, formatar, juntar_em_paragrafos
+from nattyscope.motor import Segmento
+from nattyscope import texto
+from nattyscope.texto import DURACAO_MAX_PARAGRAFO_S, PAUSA_PARAGRAFO_S, formatar, juntar_em_paragrafos
 
 
 class TestParagrafos(unittest.TestCase):

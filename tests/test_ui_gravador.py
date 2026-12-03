@@ -6,8 +6,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from vatty.ui import gravador as g
-from vatty.ui import pedidos
+from nattyscope.ui import gravador as g
+from nattyscope.ui import pedidos
 
 MEDIDOR = "\r  1:05  sistema [####....]  microfone [##......]  "
 
@@ -45,7 +45,7 @@ class FilaFalsa:
 class TestMontarELer(unittest.TestCase):
     def test_argv_so_com_o_que_foi_pedido(self):
         audio = g.montar_argv({"microfone": True}, "gr", "parar", python="py")
-        self.assertEqual(audio, ["py", "-m", "vatty.cli", "gravar", "--gravacoes", "gr", "--parar-com", "parar", "--mic"])
+        self.assertEqual(audio, ["py", "-m", "nattyscope.cli", "gravar", "--gravacoes", "gr", "--parar-com", "parar", "--mic"])
         janela = g.montar_argv({"tela": True, "janela": "  Bloco   de notas "}, "gr", "parar", python="py")
         self.assertEqual(janela[-2:], ["--tela-janela", "Bloco de notas"])
         self.assertNotIn("--tela", janela)

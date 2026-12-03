@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from vatty import quadros
-from vatty.audio import FfmpegAusente
+from nattyscope import quadros
+from nattyscope.audio import FfmpegAusente
 
 
 def achar(nome):

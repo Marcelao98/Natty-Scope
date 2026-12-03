@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import pasta
-from vatty.motor import Resultado, Segmento
+from nattyscope import pasta
+from nattyscope.motor import Resultado, Segmento
 
 
 class TestPasta(unittest.TestCase):
@@ -220,7 +220,7 @@ class TestPessoasNaPasta(unittest.TestCase):
                              "[00:00] Ana: Bom dia a todos.\n\n[00:05] Pessoa 1: Vamos começar.\n")
 
     def test_juntar_faixas_leva_o_falantes_do_som_do_pc(self):
-        from vatty import gravacao
+        from nattyscope import gravacao
         info = {"modo": "agrupar", "turnos": []}
         sistema = Resultado(fonte="a", duracao_s=5.0, modelo="m", idioma="pt",
                             segmentos=[Segmento(0.0, 1.0, "oi", pessoa="Ana")], falantes=info)

@@ -1,4 +1,4 @@
-# Arquitetura detalhada da Vatty
+# Arquitetura detalhada da NattyScope
 
 Detalhe por módulo e por agente. O resumo que vale em toda sessão está no `CLAUDE.md`.
 
@@ -51,13 +51,13 @@ tela; o quadro salvo também é o recorte) e tela repetida (pela assinatura, uma
 grade 18x32 em 8 tons) não é lida de novo (`repetida`, mesmo `frame`). Números
 medidos só em quadro sintético.
 
-Em gravação com tela (`vatty gravar --tela --transcrever`, ou `vatty
+Em gravação com tela (`nattyscope gravar --tela --transcrever`, ou `nattyscope
 gravacoes/<pasta> --visual app` depois), o vídeo é o `tela.mp4` da pasta da
 gravação, os horários dos eventos passam por `tela.sincronizar` e o `tela.mp4` é
 apagado no fim (`--manter-tela` guarda). Se o visual falhar, nada da gravação é
 apagado, para tentar de novo.
 
-### Camada de código (`vatty/`)
+### Camada de código (`nattyscope/`)
 
 - `fonte.py`: URL de vídeo (YouTube, TikTok, o que o `yt-dlp` suportar) → `fonte.json`, legendas
   disponíveis, download da legenda, do áudio ou da imagem. `Sessao` = uma URL, **uma instância do
@@ -100,7 +100,7 @@ apagado, para tentar de novo.
   serve. Tela: `tela.abrir()` escolhe o caminho. X11 → `x11grab` no mesmo `CapturaTela` do Windows. Wayland →
   `tela_portal.py`: o portal ScreenCast pelo D-Bus (`jeepney`), que devolve um nó do PipeWire e um descritor; o
   `gst-launch-1.0 -e pipewiresrc ... x264enc|openh264enc ! mp4mux` grava; `restore_token` em
-  `~/.vatty/portal-tela.txt` para não perguntar de novo; para com SIGINT. Início da tela aproximado no Wayland.
+  `~/.nattyscope/portal-tela.txt` para não perguntar de novo; para com SIGINT. Início da tela aproximado no Wayland.
   O `mpdecimate` guarda um quadro a cada 2 s e `tela.sincronizar(..., duracao)` leva a última tela até o fim do
   áudio: tela parada no fim fazia o vídeo "acabar" antes (provado com o `x11grab` real).
 - `quadros.py`: vídeo → quadros via ffmpeg: um quadro pequeno em cinza a cada
@@ -125,7 +125,7 @@ apagado, para tentar de novo.
   quadro viram um; cada segmento vai para a tela aberta quando ele começou). `slides.html` com as imagens em
   base64 (portátil) e `slides.pdf` (reportlab, A4 deitada). A interface serve o HTML com
   `Content-Security-Policy: sandbox allow-scripts`: abre na aba, mas sem acesso à API.
-- `fonte.py` lê `VATTY_COOKIES_NAVEGADOR` (a CLI preenche com `--cookies-navegador`) e passa
+- `fonte.py` lê `NATTYSCOPE_COOKIES_NAVEGADOR` (a CLI preenche com `--cookies-navegador`) e passa
   `cookiesfrombrowser` ao yt-dlp, para quando o YouTube pede login.
 - `audio.py`: arquivo → array float32 mono 16 kHz via ffmpeg (aceita um filtro `-af`).
 - `diarizar.py`: separação de falantes, lógica pura (o modelo de voz entra por parâmetro). Janelas de
@@ -134,7 +134,7 @@ apagado, para tentar de novo.
 - `vozes.py`: o modelo de voz de verdade (sherpa-onnx: Silero VAD + CAM++), baixado para o cache; sem
   teste automático, como a captura de áudio. Extra opcional `[falantes]`.
 - `perfis.py`: perfis de voz de quem consentiu (só o vetor, nunca o áudio; criar sem consentimento é
-  recusado; `apagar`). Fora do repositório (`~/.vatty/perfis`).
+  recusado; `apagar`). Fora do repositório (`~/.nattyscope/perfis`).
 - `preprocessar.py`: etapa opcional antes do Whisper (`--preprocessar`). Mede o áudio (nível, SNR,
   ronco, estouro), pergunta se recomendado e aplica `highpass` x2 → `speechnorm` → `arnndn` na
   decodificação. Modelo `.rnnn` baixado para o cache (nunca no repositório); sem ele, `afftdn`.
@@ -154,8 +154,8 @@ apagado, para tentar de novo.
 - `texto.py`: segmentos → parágrafos. Em gravação com duas faixas, um canal
   por vez (`por_canal`), `formatar_canal` (`[mm:ss]` por parágrafo) e
   `linha_do_tempo`.
-- `cli.py`: casca fina. `vatty <url-arquivo-ou-pasta-de-gravacao>` produz a pasta
-  do vídeo; `vatty gravar` grava (e com `--transcrever` já transcreve; com `--tela`
+- `cli.py`: casca fina. `nattyscope <url-arquivo-ou-pasta-de-gravacao>` produz a pasta
+  do vídeo; `nattyscope gravar` grava (e com `--transcrever` já transcreve; com `--tela`
   ou `--tela-janela`, avisa da privacidade e grava a tela também). Depois de
   transcrever uma gravação, pergunta se apaga os `.wav` (padrão: guardar).
 
@@ -212,9 +212,9 @@ Pedir de novo com o mesmo foco sobrescreve; foco diferente gera outro arquivo.
 - **Secretário** (`secretario.md`): ata de reunião. Escreve só decisões, tarefas (responsável,
   prazo), pendências e dúvidas, cada uma com horário, em Markdown de formato fixo e o mais curto
   possível: título, data, duração, participantes e o arquivo `.docx`/`.pdf` são do código
-  (`vatty ata`). Nunca presume o nome de uma `Pessoa N`; não decide o que a reunião não decidiu.
+  (`nattyscope ata`). Nunca presume o nome de uma `Pessoa N`; não decide o que a reunião não decidiu.
   A conversa principal pergunta a extensão e quem é cada `Pessoa N` (mostrando quanto cada uma
-  falou), chama o agente e depois roda `vatty ata <pasta> --nomes ... --formato docx`.
+  falou), chama o agente e depois roda `nattyscope ata <pasta> --nomes ... --formato docx`.
 
 Os papéis são separados de propósito: um é fiel ao vídeo, o outro é
 livre para ensinar. Misturar os dois num agente só faz o resumo inventar e a
@@ -242,19 +242,19 @@ compara dois vídeos). Não criar agente novo sem necessidade real.
 
 
 - `buscar.py`: acha um termo (sem acento nem maiúscula) no `transcricao.txt` de todas as pastas de
-  `transcricoes/`, com horário e, no YouTube, link `&t=`. `vatty buscar "termo" [--raiz] [--limite]`.
+  `transcricoes/`, com horário e, no YouTube, link `&t=`. `nattyscope buscar "termo" [--raiz] [--limite]`.
 - `srt.py`: `transcricao.json` → `legenda.srt`/`legenda.vtt`; quebra segmento longo e divide a duração
-  pelo tamanho do texto; `pessoa`/`falante` viram prefixo. `vatty legenda <pasta> --formato srt vtt`.
+  pelo tamanho do texto; `pessoa`/`falante` viram prefixo. `nattyscope legenda <pasta> --formato srt vtt`.
 - `glossario.py`: correções do usuário (`errado = certo`, uma por linha, `#` comenta) aplicadas ao texto
   **depois** da transcrição, por palavra inteira e sem diferenciar maiúscula; a regra maior vence. Diferente
-  de `--termos`, que só ajuda o Whisper a ouvir. `--glossario ARQ` (ou `~/.vatty/glossario.txt`, se existir)
-  na transcrição; `vatty corrigir <pasta>` refaz uma pasta pronta (`pasta.carregar`). Registra o que trocou
+  de `--termos`, que só ajuda o Whisper a ouvir. `--glossario ARQ` (ou `~/.nattyscope/glossario.txt`, se existir)
+  na transcrição; `nattyscope corrigir <pasta>` refaz uma pasta pronta (`pasta.carregar`). Registra o que trocou
   em `glossario` no cabeçalho do `transcricao.json`; `corrigir` repetido soma.
 - `duvidoso.py`: usa `avg_logprob`, `no_speech_prob` e `compression_ratio` que o faster-whisper já devolve
   (limites -1,0 / 0,6 / 2,4, os padrões do Whisper, **não calibrados** com áudio real). O `motor` grava o
   motivo em `Segmento.duvidoso`; `texto.py` põe ` [?]` depois do trecho. Legenda do YouTube não tem esses
   números, então não marca. Escrivão e Secretário listam esses trechos em "trechos que a transcrição errou".
-- `ui/` (`vatty ui`), painel "Começar": `gravador.py` roda `vatty gravar --parar-com ARQUIVO` em segundo plano
+- `ui/` (`nattyscope ui`), painel "Começar": `gravador.py` roda `nattyscope gravar --parar-com ARQUIVO` em segundo plano
   (uma gravação por vez), lê o medidor da CLI (tempo e nível por faixa) e, ao parar, põe a pasta na fila com
   `visual` app/aula se teve tela; o "Parar" só cria o arquivo vigiado, sem sinal, igual em qualquer sistema.
   `pedidos.py` anota os agentes pedidos em `pedidos.json` quando o trabalho termina (o `runner` chama).
@@ -266,25 +266,25 @@ compara dois vídeos). Não criar agente novo sem necessidade real.
   então o Claude Code (lento, pode travar ou faltar) nunca prende gravação nem transcrição. Limite de 30 min.
 - YouTube: o bloqueio "prove que não é robô" é tratado em camadas, na ordem que costuma resolver: yt-dlp
   atualizado (o `.bat` atualiza), runtime de JavaScript (Deno/Node, checado na saúde), nova tentativa forçando
-  IPv4 (`VATTY_IPV4` → `source_address`), e por fim os cookies do navegador (`--cookies-navegador`, botão na tela
+  IPv4 (`NATTYSCOPE_IPV4` → `source_address`), e por fim os cookies do navegador (`--cookies-navegador`, botão na tela
   de erro). O erro traz `fonte.diagnostico()` (versão do yt-dlp, Deno, Node).
   Front: `painel.js`/`painel.css`, as mesmas peças (fonte, depois, ouvindo, pronto, resumo) em três arranjos
   por `data-modo` (passos, bancada, estudio); o modo fica no `localStorage`. O servidor descarta o corpo de
   um POST que a rota não leu (sobrava na conexão e a próxima requisição chegava como `{}GET`).
-- `ui/` (`vatty ui`): `servidor.py` (HTTP local, token, Host, SSE), `fila.py` (fila pura de um worker),
-  `runner.py` (roda `python -m vatty.cli` por subprocesso, só opções conhecidas; UTF-8 e sem buffer),
-  `terminal.py` (só subcomandos `vatty`, caminhos dentro da raiz), `biblioteca.py` (lista, leitor, exportar;
+- `ui/` (`nattyscope ui`): `servidor.py` (HTTP local, token, Host, SSE), `fila.py` (fila pura de um worker),
+  `runner.py` (roda `python -m nattyscope.cli` por subprocesso, só opções conhecidas; UTF-8 e sem buffer),
+  `terminal.py` (só subcomandos `nattyscope`, caminhos dentro da raiz), `biblioteca.py` (lista, leitor, exportar;
   nunca sai da raiz), `revisao.py` (corrigir palavra, regra do glossário em `<raiz>/glossario.txt`,
   `nomes.json`), `prompts.py` ("copiar prompt"), `saude.py` (o que falta instalar), `static/` (tela).
   A interface não chama API de LLM: gera o texto do prompt ou dispara o Claude Code local (`claude.py`).
-- `lote.py`: `vatty lote`. Lê a lista (ou expande a playlist), roda cada item como subprocesso `vatty`, não para no
+- `lote.py`: `nattyscope lote`. Lê a lista (ou expande a playlist), roda cada item como subprocesso `nattyscope`, não para no
   erro e devolve o relatório. `fonte.listar_playlist` usa `extract_flat`.
 - **Cartas** (`cartas.md`): flashcards em formato fixo; `cartoes.py` converte em `.csv` do Anki.
   **Tradutor** (`tradutor.md`): traduz só as linhas `N|texto`; `traducao.py` prepara a entrada e monta o `.srt`
   com os horários originais, recusando tradução incompleta. **Consulta** (`consulta.md`): responde só com os
   trechos que `acervo.py` escolheu (pontuação por termos, sem embeddings). **Comparador** (`comparador.md`):
   compara duas pastas. O **Escrivão** também faz resumo em níveis quando o briefing pedir.
-  **Perito** (`perito.md`): laudo de quem testou um programa gravando a tela e a voz (`vatty gravar --mic --tela
+  **Perito** (`perito.md`): laudo de quem testou um programa gravando a tela e a voz (`nattyscope gravar --mic --tela
   --transcrever`). Cruza a fala (`transcricao.txt`) com as telas paradas (`visual.json`, já na linha do tempo da
   fala) e escreve `pericia-<assunto>.md`: bugs (evidência, gravidade, certeza `visto`/`dito`/`suposto`), lentidão,
   atrito, comportamento observado (ação -> resposta, útil para engenharia reversa) e passos para reproduzir o
@@ -294,7 +294,7 @@ compara dois vídeos). Não criar agente novo sem necessidade real.
   Sem código novo: o Perito só lê o que a gravação já produz.
 - **Apresentador** (`apresentador.md`): roteiro de uma apresentação (`apresentacao-<tema>.md`, formato fixo: um
   `## ` por slide, `tipo:`, itens curtos, `print:` com `recorte:` em %, `horario:`, `notas:`). O código
-  (`vatty apresentacao <pasta>`) desenha o `.pptx` (`apresentacao_pptx.py`, python-pptx: fundo, prints em janela e
+  (`nattyscope apresentacao <pasta>`) desenha o `.pptx` (`apresentacao_pptx.py`, python-pptx: fundo, prints em janela e
   arte desenhados com o Pillow, Calibri/Consolas, notas do apresentador) e, com `--formato html`
   (`apresentacao.py`), um deck num arquivo só que abre no navegador. O painel monta o deck sozinho
   depois que a pista dos agentes termina.

@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import esconder as e
+from nattyscope import esconder as e
 
 TSV = ("level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
        "5\t1\t1\t1\t1\t1\t10\t10\t80\t20\t90\tHollow\n"

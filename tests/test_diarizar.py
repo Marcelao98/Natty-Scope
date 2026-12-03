@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from vatty import diarizar
-from vatty.motor import Segmento
+from nattyscope import diarizar
+from nattyscope.motor import Segmento
 
 
 class VozesFalsas:

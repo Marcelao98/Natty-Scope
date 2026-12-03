@@ -1,7 +1,7 @@
 import unittest
 
-from vatty import repeticao
-from vatty.motor import Segmento
+from nattyscope import repeticao
+from nattyscope.motor import Segmento
 
 TERMOS = repeticao.termos_da_lista("call, put, strike, notional, delta, gama, hedge, swap")
 

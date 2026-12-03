@@ -23,7 +23,7 @@ Os 14 itens do roteiro do `CLAUDE.md` estão **feitos em código e testados com 
 
 | Item | Situação real (03/11) |
 |---|---|
-| 0 · instalar no Fedora | **ok** (31/10); `vatty verificar` confere tudo |
+| 0 · instalar no Fedora | **ok** (31/10); `nattyscope verificar` confere tudo |
 | 1 · som no Fedora (PipeWire) | **ok** (31/10); microfone precisou ir para 40% |
 | 3 · painel com tela e áudio | **ok** (31/10): Pronto com `visual.json` e laudo do Perito |
 | 2 · tela no Wayland pela CLI | falta: permissão lembrada, cancelar, Ctrl+C |
@@ -38,14 +38,14 @@ Os 14 itens do roteiro do `CLAUDE.md` estão **feitos em código e testados com 
 | 13 · login do navegador no YouTube | falta |
 | 5, 10, 12 · Windows | falta um Windows real |
 
-## 3. Engenharia: como fazer a Vatty crescer (web, desktop, app)
+## 3. Engenharia: como fazer a NattyScope crescer (web, desktop, app)
 
 Diagnóstico de 31/10, já sobre a base certa:
 
-- **Back-end:** pacote Python `vatty/`, só com biblioteca padrão + faster-whisper, numpy, yt-dlp
+- **Back-end:** pacote Python `nattyscope/`, só com biblioteca padrão + faster-whisper, numpy, yt-dlp
   (extras: gravacao, falantes, ata). Programas externos: ffmpeg, Tesseract, GStreamer.
-- **Front-end:** `vatty ui`. Servidor da biblioteca padrão (`vatty/ui/servidor.py`: só 127.0.0.1, token,
-  confere o Host) + HTML/CSS/JS puro em `vatty/ui/static/` (arte e `tokens.css` da Vatty).
+- **Front-end:** `nattyscope ui`. Servidor da biblioteca padrão (`nattyscope/ui/servidor.py`: só 127.0.0.1, token,
+  confere o Host) + HTML/CSS/JS puro em `nattyscope/ui/static/` (arte e `tokens.css` da NattyScope).
 - **Como os dois conversam:** a fila (`ui/fila.py`) roda a **CLI como subprocesso** (`ui/runner.py`) e
   **lê o texto que ela imprime** com expressões regulares (`RE_PROGRESSO`, `RE_PRONTO`). As perguntas da
   CLI são evitadas mandando a opção pronta (`--texto whisper`...).
@@ -63,7 +63,7 @@ quebrar a interface sem nenhum teste avisar. E a interface não consegue mostrar
    aviso, pergunta e "pronto" sai como uma linha JSON. O runner lê JSON em vez de regex. **O subprocesso
    continua**, de propósito: cancelar é matar o processo, e a memória do Whisper volta ao sistema no fim.
 3. **Camada de aplicação.** Tirar o fluxo de dentro do `cli.py` (949 linhas) para
-   `vatty/aplicacao/pipeline.py`, que chama um `Decisor` (as perguntas) e um `Progresso` (as mensagens),
+   `nattyscope/aplicacao/pipeline.py`, que chama um `Decisor` (as perguntas) e um `Progresso` (as mensagens),
    sem `print` nem `input`. A CLI implementa os dois no terminal; com `--eventos json`, o mesmo pipeline
    pergunta pela interface (a pergunta vai como evento e a resposta volta pela entrada do processo).
    Fazer **aos poucos**, um fluxo por PR (YouTube, arquivo, gravação, visual), com os testes verdes a
@@ -71,7 +71,7 @@ quebrar a interface sem nenhum teste avisar. E a interface não consegue mostrar
    o código precisa ser refeito sobre o `cli.py` atual.
 4. **`"versao"` no contrato.** Campo `versao` no `fonte.json`, `transcricao.json` e `visual.json`, para
    o app saber se uma pasta antiga é compatível.
-5. **Front.** Decidir: migrar `vatty/ui/static/` para React + TypeScript (Vite) ou evoluir o JS atual.
+5. **Front.** Decidir: migrar `nattyscope/ui/static/` para React + TypeScript (Vite) ou evoluir o JS atual.
    Sugestão: migrar quando a interface crescer mais (hoje são uns 700 linhas de JS); com os eventos do
    passo 2 o contrato entre os dois já fica claro, e a arte e o `tokens.css` são reaproveitados.
 6. **Depois:** desktop (Tauri com o Python ao lado), agentes pela API do Claude usando os mesmos
@@ -84,10 +84,10 @@ Na pasta do projeto, com o `main` atualizado:
 ```bash
 cd ~/Programas/Project-VATAE
 git checkout main && git pull
-./abrir-vatty.sh          # cria/atualiza o .venv e abre o painel (Ctrl+C para fechar)
+./abrir-nattyscope.sh          # cria/atualiza o .venv e abre o painel (Ctrl+C para fechar)
 ```
 
-Testes sempre **com o ambiente da Vatty**, nunca com o Python do sistema (o do sistema não tem o
+Testes sempre **com o ambiente da NattyScope**, nunca com o Python do sistema (o do sistema não tem o
 `numpy`, e quase todos os testes falham na importação):
 
 ```bash
@@ -98,9 +98,9 @@ Limpeza dos branches que já estão no `main` (só apaga os que estão dentro de
 
 ```bash
 git branch --merged main | grep -v '^\*\| main$' | xargs -r git branch -d
-for b in linux painel perfil-app secretario vatty-evolucao ui-servidor ui-tela ui-revisao ui-instalacao \
+for b in linux painel perfil-app secretario nattyscope-evolucao ui-servidor ui-tela ui-revisao ui-instalacao \
          ui-visual captura-tela agente-perito diarizacao lote busca glossario srt duvidosos agentes-novos \
-         docs-vatty economia-tokens gravacao-audio-pc gravacao-canais visual-aula renomear-vatty; do
+         docs-nattyscope economia-tokens gravacao-audio-pc gravacao-canais visual-aula renomear-nattyscope; do
   git merge-base --is-ancestor origin/$b main && git push origin --delete $b
 done
 ```

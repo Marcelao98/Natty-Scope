@@ -1,9 +1,9 @@
-# Padrão visual da Vatty ("oficina de som")
+# Padrão visual da NattyScope ("oficina de som")
 
-Arquivos: `vatty/ui/static/tokens.css` (cores, tipo, componentes), `vatty-arte.jpg` (mascote) e
+Arquivos: `nattyscope/ui/static/tokens.css` (cores, tipo, componentes), `nattyscope-arte.jpg` (mascote) e
 `guia.html` (página para ver tudo junto: abra no navegador).
 
-**Ideia:** a arte da Marcelo manda. A Vatty é uma garota robô de cabelo rosa com mechas ciano, fone de fita
+**Ideia:** a arte da Marcelo manda. A NattyScope é uma garota robô de cabelo rosa com mechas ciano, fone de fita
 cassete, braços e pernas de peças diferentes, cachecol de filme e avental de couro, cercada por hologramas
 de transcrição (horário + onda de áudio). Daí saem as cores e os componentes: o cartão `.holo`, a onda de
 áudio, a costura tracejada (as emendas do corpo dela) e o selo de couro.

@@ -26,7 +26,7 @@ Legenda: **ok** já conferido de verdade · **falta** ainda não.
 
 | # | Teste | Situação |
 |---|---|---|
-| 0 | Instalar e `vatty verificar` | **ok** (31/10) |
+| 0 | Instalar e `nattyscope verificar` | **ok** (31/10) |
 | 1 | Transcrever um arquivo local com o Whisper | **ok** (vários, desde 12/10) |
 | 2 | Som do PC e microfone no Fedora | **ok** (31/10), microfone em 40% |
 | 3 | Painel: "Gravar tela e áudio" até o Pronto | **ok** (31/10) |
@@ -55,9 +55,9 @@ O que anotar:
 
 Só depende do som (já ok). Uns 10 minutos.
 
-- `.venv/bin/python -m vatty.cli gravar --tela --duracao 15`: apareceu a janela "Compartilhar a tela?" e
+- `.venv/bin/python -m nattyscope.cli gravar --tela --duracao 15`: apareceu a janela "Compartilhar a tela?" e
   o `tela.mp4` abre?
-- Rodar de novo: **não** pode perguntar outra vez (permissão em `~/.vatty/portal-tela.txt`).
+- Rodar de novo: **não** pode perguntar outra vez (permissão em `~/.nattyscope/portal-tela.txt`).
 - Cancelar na janela do sistema: a CLI diz "o compartilhamento da tela foi cancelado" e não deixa pasta vazia?
 - Ctrl+C no meio: o `tela.mp4` fica legível? Sobrou `gst-launch-1.0` rodando (`pgrep gst-launch`)? Não pode.
 
@@ -79,7 +79,7 @@ Depende de transcrever (ok). Precisa de uma conversa real com 2 ou mais pessoas.
 
 ## Nível 6: YouTube
 
-Depende de transcrever (ok) e do Deno ou do Node (o `vatty verificar` avisa).
+Depende de transcrever (ok) e do Deno ou do Node (o `nattyscope verificar` avisa).
 
 - **6:** colar um link no painel. Usou a legenda do YouTube quando havia? Sem legenda, foi para o Whisper?
 - **6a:** um vídeo que pede login (idade ou membros): quando o YouTube pede login, o painel oferece tentar com o login do navegador. Passou?

@@ -9,8 +9,8 @@ from unittest import mock
 
 import numpy as np
 
-from vatty import aula, cli, fonte, gravacao, ocr, quadros, tela, visual
-from vatty.motor import Resultado, Segmento
+from nattyscope import aula, cli, fonte, gravacao, ocr, quadros, tela, visual
+from nattyscope.motor import Resultado, Segmento
 
 VIDEO = fonte.Video(
     id="abc", url="https://www.youtube.com/watch?v=abc", titulo="Aula", canal="C",
@@ -308,7 +308,7 @@ class TestGravacaoCli(unittest.TestCase):
         (pasta_audio,) = self.pastas_de_audio()
         self.assertTrue((pasta_audio / "sistema.wav").is_file())
         self.assertFalse((pasta_audio / "microfone.wav").exists())
-        self.assertIn("vatty " + str(pasta_audio), out)
+        self.assertIn("nattyscope " + str(pasta_audio), out)
         self.assertIn("avisar", out)  # lembrete de consentimento
         self.assertFalse(self.saida.exists())
 
@@ -406,7 +406,7 @@ class TestGravacaoCli(unittest.TestCase):
         meta = gravacao.ler_metadados(pasta_audio)
         self.assertEqual(meta["inicios"], {"sistema": 1001.5, "tela": 1000.0})
         self.assertEqual((meta["tela"]["alvo"], meta["tela"]["motor"]), ("tela inteira", "ddagrab"))
-        self.assertIn(f"vatty {pasta_audio} --visual app", out)  # o perfil app é o padrão da gravação
+        self.assertIn(f"nattyscope {pasta_audio} --visual app", out)  # o perfil app é o padrão da gravação
 
     def test_tela_transcrever_tira_os_slides_na_linha_do_audio_e_apaga_a_tela(self):
         with mock.patch.object(cli, "_fazer_visual") as fazer:
@@ -824,9 +824,9 @@ class TestPerfilNaCli(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.pasta = Path(tmp.name) / "perfis"
-        antigo = os.environ.get("VATTY_PERFIS")
-        os.environ["VATTY_PERFIS"] = str(self.pasta)
-        self.addCleanup(lambda: os.environ.__setitem__("VATTY_PERFIS", antigo) if antigo else os.environ.pop("VATTY_PERFIS", None))
+        antigo = os.environ.get("NATTYSCOPE_PERFIS")
+        os.environ["NATTYSCOPE_PERFIS"] = str(self.pasta)
+        self.addCleanup(lambda: os.environ.__setitem__("NATTYSCOPE_PERFIS", antigo) if antigo else os.environ.pop("NATTYSCOPE_PERFIS", None))
 
     def rodar(self, *argv, voz=None):
         import numpy as np

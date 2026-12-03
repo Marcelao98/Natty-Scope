@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import fonte
+from nattyscope import fonte
 
 INFO = {
     "id": "abc123",

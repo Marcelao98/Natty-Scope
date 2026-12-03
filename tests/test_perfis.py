@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from vatty import perfis
+from nattyscope import perfis
 
 
 class TestPerfis(unittest.TestCase):
@@ -88,15 +88,15 @@ class TestPerfis(unittest.TestCase):
 
     def test_pasta_vem_da_variavel_de_ambiente(self):
         import os
-        antigo = os.environ.get("VATTY_PERFIS")
-        os.environ["VATTY_PERFIS"] = str(self.pasta)
+        antigo = os.environ.get("NATTYSCOPE_PERFIS")
+        os.environ["NATTYSCOPE_PERFIS"] = str(self.pasta)
         try:
             self.assertEqual(perfis.pasta_perfis(), self.pasta)
         finally:
             if antigo is None:
-                del os.environ["VATTY_PERFIS"]
+                del os.environ["NATTYSCOPE_PERFIS"]
             else:
-                os.environ["VATTY_PERFIS"] = antigo
+                os.environ["NATTYSCOPE_PERFIS"] = antigo
 
 
 if __name__ == "__main__":

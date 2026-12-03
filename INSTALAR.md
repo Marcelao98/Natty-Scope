@@ -1,17 +1,17 @@
-# Instalar a Vatty
+# Instalar a NattyScope
 
 Duas versões deste guia:
 
-- **Com o Claude Code (mais fácil):** abra o Claude Code na pasta do projeto e diga **"instala a Vatty"**. Ele
-  segue a skill `.claude/skills/instalar-vatty/SKILL.md`: confere o que já existe, instala o resto e testa. Os
+- **Com o Claude Code (mais fácil):** abra o Claude Code na pasta do projeto e diga **"instala a NattyScope"**. Ele
+  segue a skill `.claude/skills/instalar-nattyscope/SKILL.md`: confere o que já existe, instala o resto e testa. Os
   comandos que pedem senha (`sudo`) ele mostra para você rodar.
 - **Na mão:** este arquivo. É mais trabalho, mas dá para fazer tudo sozinho.
 
-## O que a Vatty precisa
+## O que a NattyScope precisa
 
 | Peça | Para quê | Obrigatória? | Windows | Linux (Fedora) |
 |---|---|---|---|---|
-| Python 3.14 | rodar a Vatty | sim | ✅ | ✅ (já vem no Fedora 43) |
+| Python 3.14 | rodar a NattyScope | sim | ✅ | ✅ (já vem no Fedora 43) |
 | Git | baixar e atualizar o projeto | sim | ✅ | ✅ |
 | ffmpeg | ler áudio e vídeo, gravar a tela | sim | ✅ | ✅ (do RPM Fusion) |
 | Deno (ou Node) | baixar do YouTube sem bloqueio | para YouTube | ✅ | ✅ |
@@ -31,7 +31,7 @@ Só a **gravação** do PC. Todo o resto (transcrição, YouTube, slides, agente
 | Som do PC e microfone | PyAudioWPatch (WASAPI) | ffmpeg lendo o PipeWire (fonte "monitor") |
 | Tela inteira | ffmpeg `ddagrab` (placa de vídeo, até 30 quadros/s) | X11: ffmpeg `x11grab`. Wayland (padrão do Fedora): portal do sistema + GStreamer; na primeira vez o sistema pergunta "Compartilhar a tela?" |
 | Uma janela só (`--tela-janela`) | ffmpeg `gdigrab` | ainda não |
-| Abrir com dois cliques | `abrir-vatty.bat` | `abrir-vatty.sh` |
+| Abrir com dois cliques | `abrir-nattyscope.bat` | `abrir-nattyscope.sh` |
 
 ## Windows
 
@@ -41,7 +41,7 @@ No PowerShell:
 winget install Python.Python.3.14 Git.Git Gyan.FFmpeg DenoLand.Deno UB-Mannheim.TesseractOCR
 ```
 
-Feche e abra o PowerShell (para o PATH valer). O Tesseract não entra no PATH sozinho: a Vatty procura em
+Feche e abra o PowerShell (para o PATH valer). O Tesseract não entra no PATH sozinho: a NattyScope procura em
 `C:\Program Files\Tesseract-OCR` mesmo assim. No instalador dele, marque o idioma **Portuguese**.
 
 ```powershell
@@ -49,7 +49,7 @@ git clone https://github.com/Marcelao98/Project-VATAE.git
 cd Project-VATAE
 ```
 
-Depois é só dar **dois cliques em `abrir-vatty.bat`**: na primeira vez ele cria o ambiente, instala tudo e abre
+Depois é só dar **dois cliques em `abrir-nattyscope.bat`**: na primeira vez ele cria o ambiente, instala tudo e abre
 o painel no navegador.
 
 Claude Code (para os agentes): `irm https://claude.ai/install.ps1 | iex`, depois `claude` uma vez para entrar
@@ -82,7 +82,7 @@ na sua conta.
    ```bash
    git clone https://github.com/Marcelao98/Project-VATAE.git
    cd Project-VATAE
-   ./abrir-vatty.sh
+   ./abrir-nattyscope.sh
    ```
 
    Na primeira vez ele cria o ambiente e instala tudo. Ele avisa se faltar alguma peça e abre o painel no
@@ -104,17 +104,17 @@ Se preferir o terminal:
 python3.14 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -e ".[gravacao]"         # opcionais: ".[gravacao,falantes,ata]"
-vatty ui                             # o painel
+nattyscope ui                             # o painel
 python -m unittest discover -s tests # conferir se está tudo certo
 ```
 
 ## Conferir
 
-- `vatty verificar` diz o que está ok e o que falta, com o comando de cada um. `vatty verificar --instalar`
+- `nattyscope verificar` diz o que está ok e o que falta, com o comando de cada um. `nattyscope verificar --instalar`
   instala: o que é do Python ele faz sozinho; o do sistema (`sudo dnf`, `apt`, `winget`) ele mostra e roda depois
   que você confirmar.
-- `vatty ui`, aba Começar: se faltar algo essencial, a tela avisa o que e como instalar.
-- `vatty gravar --duracao 5` grava 5 s do som do PC (deixe algo tocando). Com `--tela`, grava a tela junto. No
+- `nattyscope ui`, aba Começar: se faltar algo essencial, a tela avisa o que e como instalar.
+- `nattyscope gravar --duracao 5` grava 5 s do som do PC (deixe algo tocando). Com `--tela`, grava a tela junto. No
   Fedora, na primeira vez aparece a janela "Compartilhar a tela?" do sistema; depois ela não pergunta mais
-  (a permissão fica em `~/.vatty/portal-tela.txt`; apague o arquivo para escolher de novo).
+  (a permissão fica em `~/.nattyscope/portal-tela.txt`; apague o arquivo para escolher de novo).
 - Algo deu errado? O passo a passo de teste está em `docs/testes-reais.md`.

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import traducao
+from nattyscope import traducao
 
 
 def pasta_com(d, textos):

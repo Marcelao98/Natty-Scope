@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty.ui import biblioteca, prompts, revisao
+from nattyscope.ui import biblioteca, prompts, revisao
 
 
 def criar(raiz, slug="aula"):

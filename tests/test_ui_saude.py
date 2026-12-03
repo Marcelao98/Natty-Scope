@@ -1,6 +1,6 @@
 import unittest
 
-from vatty.ui import saude
+from nattyscope.ui import saude
 
 
 def checar(**faltando):

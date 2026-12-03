@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vatty import lote
+from nattyscope import lote
 
 
 class TestLerLista(unittest.TestCase):

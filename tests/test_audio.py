@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from vatty import audio
+from nattyscope import audio
 
 
 class TestAudio(unittest.TestCase):
