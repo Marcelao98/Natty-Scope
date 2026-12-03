@@ -272,36 +272,50 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
 .arte-natty[data-e=vendo] .halo { background: radial-gradient(circle, color-mix(in srgb, var(--video) 34%, transparent), transparent 70%); }
 .arte-natty[data-e=pensando] .halo { background: radial-gradient(circle, color-mix(in srgb, var(--acc) 34%, transparent), transparent 70%); animation: respira 1.4s ease-in-out infinite; }
 @keyframes respira { 50% { transform: scale(1.12); opacity: .75; } }
-.arte-natty img { position: relative; z-index: 1; height: 100%; width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: lighten; animation: flutua 7s ease-in-out infinite;
-  -webkit-mask-image: radial-gradient(ellipse 72% 88% at 50% 46%, #000 58%, transparent 82%); mask-image: radial-gradient(ellipse 72% 88% at 50% 46%, #000 58%, transparent 82%); }
+.arte-natty img { position: relative; z-index: 1; height: 100%; width: auto; max-width: 100%; object-fit: contain; animation: flutua 7s ease-in-out infinite; filter: drop-shadow(0 10px 22px rgba(0,0,0,.55)); }
 .arte-natty img.prov { mix-blend-mode: normal; height: 190px; border-radius: 50%; mask-image: none; -webkit-mask-image: none; align-self: center; box-shadow: 0 0 0 4px var(--m2), 0 0 30px var(--glow); }
 @keyframes flutua { 50% { transform: translateY(-8px); } }
 .rosto { display: none; }
-@media (min-width: 1240px) {
-  .inicio { grid-template-columns: 340px 1fr; max-width: 1340px; gap: 14px; align-items: center; }
-  .arte-natty { height: min(84vh, 800px); }
-  .arte-natty .halo { top: 16%; width: 380px; height: 380px; margin-left: -190px; }
-  .inicio .maq { margin: 0 0 110px; padding: 20px 20px 18px; }
-  .inicio .maq-in { padding: 18px 14px 14px; gap: 14px; }
-  .inicio .ponteiro { width: min(100%, 240px); }
-  .inicio .escotilha { width: min(calc(100vh - 500px), 340px); min-width: 260px; }
-  .inicio .seletor { transform: scale(.92); transform-origin: top center; margin-bottom: -10px; }
-  .inicio .chaves { max-width: 220px; }
 }
 
 
 /* ---- arte ainda não colocada: moldura limpa em vez de boneco falso ---- */
-[data-tema=polaroid] .arte-natty img { mix-blend-mode: normal; mask-image: none; -webkit-mask-image: none; border-radius: 6px; padding: 8px 8px 26px; background: #fbf7ee; box-shadow: 0 10px 26px rgba(0,0,0,.28); transform: rotate(-1.5deg); }
-[data-tema=polaroid] .arte-natty .halo { display: none; }
 .arte-natty.vazio { align-items: center; }
 .arte-natty.vazio img { display: none; }
 .arte-natty.vazio::after { content: "ARTE DA NATTY\A mockups/natty-scope.webp"; white-space: pre; text-align: center; font-family: var(--osd); font-size: 11px; letter-spacing: .16em; color: var(--txt3); padding: 40px 26px; border: 1px dashed color-mix(in srgb, var(--txt) 28%, transparent); border-radius: 14px; position: relative; z-index: 1; }
+
+/* ============ boas-vindas (a tela inicial) ============ */
+.boas { max-width: 1240px; margin: 0 auto; padding: 8px 18px 130px; display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
+.boas .arte-natty { height: 300px; }
+@media (min-width: 900px) { .boas { grid-template-columns: minmax(300px, 400px) 1fr; gap: 40px; } .boas .arte-natty { height: min(80vh, 760px); } }
+.boas .arte-natty .halo { top: 14%; width: 420px; height: 420px; margin-left: -210px; }
+.boas-texto { display: grid; gap: 16px; }
+.boas-texto .ola { font-family: var(--osd); letter-spacing: .2em; font-size: 12px; color: var(--acc); text-transform: uppercase; }
+.boas-texto h1 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.04; font-weight: 700; letter-spacing: -.01em; }
+.boas-texto h1 em { font-style: normal; color: var(--acc); }
+.boas-texto .lead { color: var(--txt2); font-size: 17px; line-height: 1.5; max-width: 60ch; }
+.boas h3 { font-family: var(--placa-fonte); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--txt3); font-weight: 600; margin-top: 4px; }
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .passos { grid-template-columns: 1fr; } }
+.passo-card { position: relative; border-radius: 12px; padding: 14px 14px 14px 52px; font-size: 14.5px; line-height: 1.4; color: var(--txt2); background: color-mix(in srgb, var(--txt) 5%, transparent); border: 1px solid color-mix(in srgb, var(--txt) 12%, transparent); }
+.passo-card b { display: block; color: var(--txt); font-size: 15px; margin-bottom: 2px; }
+.passo-card .num { position: absolute; left: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: var(--gravado); }
+.faz { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.faz div { padding: 9px 12px; border-radius: 10px; border-left: 3px solid var(--acc); background: color-mix(in srgb, var(--txt) 5%, transparent); font-size: 13.5px; color: var(--txt2); line-height: 1.35; }
+.faz div b { color: var(--txt); display: block; font-size: 14px; }
+.boas .botoes .plaquinha { padding: 13px 26px; font-size: 13px; color: var(--gravado); font-weight: 700; }
+.boas .priv { font-family: var(--osd); font-size: 12px; color: var(--txt3); letter-spacing: .06em; }
 /* ============ finalidades ============ */
+.passo { grid-column: 1 / -1; order: -6; position: relative; z-index: 3; display: grid; gap: 8px; margin-bottom: 8px; }
+.passo h4 { font-size: 10px; letter-spacing: .24em; color: var(--txt3); font-weight: 600; font-family: var(--placa-fonte); text-transform: uppercase; }
+.passo h4 b, .fins h4 b { color: var(--acc); font-weight: 700; margin-right: 6px; }
+.passo .placas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.chave[aria-disabled=true] { opacity: .35; pointer-events: none; }
 .fins { order: -5; grid-column: 1 / -1; position: relative; z-index: 3; display: grid; gap: 8px; margin-bottom: 14px; }
 .fins h4, .chaves h4 { font-size: 10px; letter-spacing: .24em; color: var(--txt3); font-weight: 600; font-family: var(--placa-fonte); text-transform: uppercase; }
-.fins .placas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 1100px) { .fins .placas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .fins .placas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fins .placas { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 1100px) { .passo .placas, .fins .placas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .passo .placas, .fins .placas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fin { position: relative; padding: 9px 4px 8px; border-radius: 7px; font-size: 10.5px; line-height: 1.15; text-align: center; transition: transform .1s, filter .2s; color: var(--gravado); font-weight: 700; }
 .fin small { display: block; font-size: 17px; margin-bottom: 3px; }
 .fin[aria-pressed=false] { opacity: .88; }
@@ -465,7 +479,8 @@ dialog#ajustes::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3p
 <header class="topo">
   <div class="marca metal gravado" style="font-size:16px">NattyScope<small>ela ouve e vê</small><i class="reb a" style="left:5px;top:5px;width:6px;height:6px"></i><i class="reb d" style="right:5px;bottom:5px;width:6px;height:6px"></i></div>
   <nav class="abas" role="tablist">
-    <button class="metal gravado" role="tab" data-v="captar" aria-selected="true">Captar</button>
+    <button class="metal gravado" role="tab" data-v="boas" aria-selected="true">Início</button>
+    <button class="metal gravado" role="tab" data-v="captar" aria-selected="false">Captar</button>
     <button class="metal gravado" role="tab" data-v="estante" aria-selected="false">Estante <span class="n" id="n-est" hidden>1</span></button>
     <button class="metal gravado" role="tab" data-v="mesa" aria-selected="false">Mesa</button>
   </nav>
@@ -474,10 +489,41 @@ dialog#ajustes::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3p
 </header>
 <div class="tema-nome osd" id="tema-nome"></div>
 
+<!-- ================= INÍCIO ================= -->
+<main class="vista ativa" id="v-boas">
+  <div class="boas">
+    <div class="arte-natty" id="arte-natty" data-e="parada"><div class="halo"></div><img id="natty-arte" src="natty-scope.webp" alt="Natty"></div>
+    <div class="boas-texto">
+      <div class="ola">Olá, mestre.</div>
+      <h1>Eu sou a Natty.<br><em>Eu ouço e vejo</em> por você.</h1>
+      <p class="lead">Me dê um vídeo, um áudio, uma reunião ou a sua tela. Eu transcrevo com horário e depois transformo no que você precisar: ata, estudo, legenda, slides ou uma lista de bugs. Tudo acontece neste computador.</p>
+      <h3>Como usar, em três passos</h3>
+      <div class="passos">
+        <div class="passo-card"><span class="num metal">1</span><b>Diga de onde vem</b>Microfone, som do computador, a tela, um link do YouTube (ou de outro site) ou um arquivo que você arrasta.</div>
+        <div class="passo-card"><span class="num metal">2</span><b>Diga o que quer no fim</b>Uma ata, um estudo, uma legenda, um laudo de bugs. Eu já ajusto as chaves para você.</div>
+        <div class="passo-card"><span class="num metal">3</span><b>Puxe a alavanca</b>Eu gravo ou baixo, ouço, e vou revelando. Você acompanha na estante e lê na mesa.</div>
+      </div>
+      <h3>O que eu sei fazer</h3>
+      <div class="faz">
+        <div><b>Transcrever</b>texto com horário, em português</div>
+        <div><b>Separar quem falou</b>e trocar “Pessoa 2” pelo nome</div>
+        <div><b>Pontos-chave e ata</b>decisões, tarefas e prazos</div>
+        <div><b>Explicar do zero</b>no seu nível, e criar flashcards</div>
+        <div><b>Legendar e traduzir</b>arquivos .srt e .vtt</div>
+        <div><b>Ler a tela</b>slides e prints no horário da fala</div>
+        <div><b>Achar bugs</b>num programa que você testou</div>
+        <div><b>Apresentação</b>pptx, pdf ou página</div>
+        <div><b>Buscar e perguntar</b>no que eu já ouvi, e comparar dois</div>
+      </div>
+      <div class="botoes"><button class="plaquinha metal gravado" id="comecar">Começar</button><button class="plaquinha oco" id="ver-estante">Ver o que já revelei</button></div>
+      <div class="priv">O áudio é apagado depois de transcrever. Nada sai do seu computador.</div>
+    </div>
+  </div>
+</main>
+
 <!-- ================= CAPTAR ================= -->
-<main class="vista ativa" id="v-captar">
+<main class="vista" id="v-captar">
   <div class="inicio">
-  <div class="arte-natty" id="arte-natty" data-e="parada"><div class="halo"></div><img id="natty-arte" src="natty-scope.webp" alt="Natty"></div>
   <div class="maq metal" id="maq">
     <span class="patina"></span>
     <div class="maq-in" id="maq-in">
@@ -486,8 +532,13 @@ dialog#ajustes::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3p
       <div class="eng" id="g3" style="left:40%;bottom:-90px;width:150px;height:150px;opacity:.3"></div>
       <div class="vapor"><i></i><i></i><i></i></div>
 
+      <div class="passo">
+        <h4><b>①</b>De onde vem?</h4>
+        <div class="placas" id="srcs"></div>
+      </div>
+
       <div class="fins">
-        <h4>O que vamos fazer?</h4>
+        <h4><b>②</b>O que vamos fazer com isso?</h4>
         <div class="placas" id="fins"></div>
         <div class="fin-desc" id="fin-desc"></div>
       </div>
@@ -677,7 +728,7 @@ function vista(v) {
   $$('.abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   $$('.vista').forEach(s => s.classList.toggle('ativa', s.id === 'v-' + v));
   if (v === 'mesa') requestAnimationFrame(desenharTL);
-  if (!gravando) dizer(...{ captar: ['parada', 'Máquina pronta, mestre.'], estante: ['parada', 'Aqui estão os takes que já revelei.'], mesa: ['vendo', 'Marquei um trecho em que não ouvi direito.'] }[v]);
+  if (!gravando) dizer(...{ captar: ['parada', 'Máquina pronta, mestre.'], boas: ['parada', 'Olá, mestre. Eu sou a Natty. Escolha por onde começar.'], estante: ['parada', 'Aqui estão os takes que já revelei.'], mesa: ['vendo', 'Marquei um trecho em que não ouvi direito.'] }[v]);
 }
 $$('.abas button').forEach(b => b.onclick = () => vista(b.dataset.v));
 
@@ -771,6 +822,7 @@ function escolher(f, ini) {
   if (gravando && !ini) return; fonte = f; const i = FONTES.findIndex(x => x[0] === f);
   $('#botao-rot').style.transform = `rotate(${ANG[i]}deg)`; $$('#seletor .lab').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
   $('#r-fonte').innerHTML = `<b>${FONTES[i][1]}</b> · 48 kHz · 2 FAIXAS`; mioloFonte();
+  $$('[data-src]').forEach(b => b.setAttribute('aria-pressed', b.dataset.src === f)); $$('[data-k=legendayt]').forEach(c => c.setAttribute('aria-disabled', f !== 'LINK'));
 }
 function mioloFonte() {
   const m = $('#miolo'); $('#tela-fake').hidden = fonte !== 'TELA';
@@ -936,25 +988,30 @@ addEventListener('resize', desenharTL);
 
 
 /* ---------------- finalidades ---------------- */
-const FIN = [
-  ['reuniao', '👥', 'Reunião', 'MIC', ['pontos', 'ata'], ['falantes'], 'Vou separar quem falou e preparar a ata.'],
-  ['aula', '🎓', 'Aula', 'LINK', ['pontos', 'didatico', 'cartas'], ['legendayt', 'ocr'], 'Vou ouvir a aula, ler os slides e montar o estudo.'],
-  ['youtube', '▶', 'Vídeo do YouTube', 'LINK', ['pontos'], ['legendayt'], 'Vou ver se o vídeo tem legenda boa antes de ouvir.'],
-  ['teste', '🪲', 'Testar programa', 'TELA', ['laudo', 'slides'], ['ocr'], 'Vou gravar a tela e o que você falar, e procurar os bugs.'],
-  ['entrevista', '🎙', 'Entrevista', 'PC', ['pontos', 'ata'], ['falantes'], 'Vou separar as vozes e anotar o que cada um disse.'],
-  ['apresentar', '🎞', 'Apresentação', 'TELA', ['apres', 'slides'], ['ocr'], 'Vou transformar o que você mostrar numa apresentação.'],
-  ['legendar', '💬', 'Legendar', 'ARQ', ['legenda'], [], 'Vou legendar e traduzir, linha por linha.'],
-  ['livre', '✎', 'Só transcrever', 'MIC', [], [], 'Só a transcrição, com horário.'],
+const FIN = [  // [id, ícone, nome, fontes que costumam servir, chaves, como eu ouço, fala]
+  ['reuniao', '👥', 'Reunião', ['MIC', 'PC', 'ARQ'], ['pontos', 'ata'], ['falantes'], 'Vou separar quem falou e preparar a ata.'],
+  ['aula', '🎓', 'Aula', ['LINK', 'ARQ', 'TELA'], ['pontos', 'didatico', 'cartas'], ['legendayt', 'ocr'], 'Vou ouvir, ler os slides e montar o estudo.'],
+  ['teste', '🪲', 'Testar programa', ['TELA'], ['laudo', 'slides'], ['ocr'], 'Vou procurar os bugs no que a tela mostrar.'],
+  ['entrevista', '🎙', 'Entrevista', ['PC', 'MIC', 'ARQ'], ['pontos', 'ata'], ['falantes'], 'Vou separar as vozes e anotar o que cada um disse.'],
+  ['apresentar', '🎞', 'Apresentação', ['TELA', 'ARQ'], ['apres', 'slides'], ['ocr'], 'Vou transformar o que for mostrado numa apresentação.'],
+  ['legendar', '💬', 'Legendar', ['ARQ', 'LINK'], ['legenda'], [], 'Vou legendar e traduzir, linha por linha.'],
+  ['livre', '✎', 'Só transcrever', ['MIC', 'PC', 'TELA', 'LINK', 'ARQ'], [], [], 'Só a transcrição, com horário.'],
 ];
 $('#fins').innerHTML = FIN.map(f => `<button class="fin metal gravado" data-f="${f[0]}" aria-pressed="false"><small>${f[1]}</small>${f[2]}</button>`).join('');
 function finalidade(id) {
   const f = FIN.find(x => x[0] === id); if (!f || gravando) return;
   $$('.fin').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === id));
   $$('.chave').forEach(c => c.setAttribute('aria-pressed', f[4].includes(c.dataset.k) || f[5].includes(c.dataset.k)));
-  escolher(f[3]); $('#fin-desc').innerHTML = `<b>${f[2].toUpperCase()}</b> · ${f[6]}`; dizer('parada', 'Entendido, mestre. ' + f[6]);
+  const nomeF = x => FONTES.find(y => y[0] === x)[1].toLowerCase(), dica = f[3].includes(fonte) ? '' : ` Costuma servir melhor ${f[3].map(nomeF).join(' ou ')}.`;
+  $('#fin-desc').innerHTML = `<b>${f[2].toUpperCase()}</b> · ${f[6]}${dica}`; dizer('parada', 'Entendido, mestre. ' + f[6] + dica);
 }
 $$('.fin').forEach(b => b.onclick = () => finalidade(b.dataset.f));
-$('#fin-desc').textContent = 'Escolha uma finalidade e eu já ajusto as chaves. Ou mexa nelas à mão.';
+const ICO = { MIC: '🎤', PC: '🔊', TELA: '🖥', LINK: '🔗', ARQ: '📁' };
+$('#srcs').innerHTML = FONTES.map(f => `<button class="fin metal gravado" data-src="${f[0]}" aria-pressed="false"><small>${ICO[f[0]]}</small>${f[1]}</button>`).join('');
+$$('[data-src]').forEach(b => b.onclick = () => escolher(b.dataset.src));
+escolher(fonte, 1);
+$('#fin-desc').textContent = 'Escolha o que quer no fim e eu ajusto as chaves. Ou mexa nelas à mão.';
+$('#comecar').onclick = () => vista('captar'); $('#ver-estante').onclick = () => vista('estante');
 $('#abre-aj').onclick = () => $('#ajustes').showModal(); $('#fecha-aj').onclick = () => $('#ajustes').close();
 $('#ajustes').addEventListener('click', e => { if (e.target.id === 'ajustes') $('#ajustes').close(); });
 $('#trat').onchange = () => { trat = $('#trat').value; dizer('parada', 'Combinado, mestre.'); };
@@ -975,7 +1032,7 @@ function barraCmp() { const b = $('#cmp-bar'); b.hidden = !cmpOn; if (!cmpOn) re
 
 /* arte da Natty: tenta natty-scope.webp, depois .png, e por fim a imagem provisória */
 (function () { const img = $('#natty-arte'), fila = ['natty-scope.png']; img.onerror = () => { const p = fila.shift(); if (p) img.src = p; else $('#arte-natty').classList.add('vazio'); }; })();
-document.body.dataset.vista = 'captar';
+document.body.dataset.vista = 'boas';
 /* ---------------- início ---------------- */
 let salvo = 'natty'; try { salvo = localStorage.getItem('ns-tema-3') || 'natty'; } catch (e) { /* ok */ }
 tema(TEMAS.some(t => t[0] === salvo) ? salvo : 'natty');
