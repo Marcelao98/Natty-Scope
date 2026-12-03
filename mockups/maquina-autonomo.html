@@ -254,6 +254,78 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
 .rodape-maq b { color: var(--txt2); font-weight: 400; }
 .rodape-maq .mic-link { cursor: pointer; text-decoration: underline dotted; }
 
+/* ============ tela inicial: a arte da Natty (só aqui) ============ */
+.inicio { display: grid; grid-template-columns: 1fr; gap: 6px; max-width: 1180px; margin: 0 auto; padding: 0 12px; }
+.arte-natty { position: relative; display: flex; justify-content: center; height: 250px; }
+.arte-natty .halo { position: absolute; left: 50%; top: 8%; width: 320px; height: 320px; margin-left: -160px; border-radius: 50%; filter: blur(14px); pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--audio) 30%, transparent), color-mix(in srgb, var(--video) 9%, transparent) 50%, transparent 70%); transition: background .5s; }
+.arte-natty[data-e=ouvindo] .halo { background: radial-gradient(circle, color-mix(in srgb, var(--rec) 34%, transparent), color-mix(in srgb, var(--acc) 10%, transparent) 50%, transparent 70%); animation: respira 2s ease-in-out infinite; }
+.arte-natty[data-e=vendo] .halo { background: radial-gradient(circle, color-mix(in srgb, var(--video) 34%, transparent), transparent 70%); }
+.arte-natty[data-e=pensando] .halo { background: radial-gradient(circle, color-mix(in srgb, var(--acc) 34%, transparent), transparent 70%); animation: respira 1.4s ease-in-out infinite; }
+@keyframes respira { 50% { transform: scale(1.12); opacity: .75; } }
+.arte-natty img { position: relative; z-index: 1; height: 100%; width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: lighten; animation: flutua 7s ease-in-out infinite;
+  -webkit-mask-image: radial-gradient(ellipse 72% 88% at 50% 46%, #000 58%, transparent 82%); mask-image: radial-gradient(ellipse 72% 88% at 50% 46%, #000 58%, transparent 82%); }
+.arte-natty img.prov { mix-blend-mode: normal; height: 190px; border-radius: 50%; mask-image: none; -webkit-mask-image: none; align-self: center; box-shadow: 0 0 0 4px var(--m2), 0 0 30px var(--glow); }
+@keyframes flutua { 50% { transform: translateY(-8px); } }
+.rosto { display: none; }
+@media (min-width: 1240px) {
+  .inicio { grid-template-columns: 340px 1fr; max-width: 1340px; gap: 14px; align-items: center; }
+  .arte-natty { height: min(84vh, 800px); }
+  .arte-natty .halo { top: 16%; width: 380px; height: 380px; margin-left: -190px; }
+  .inicio .maq { margin: 0 0 110px; padding: 20px 20px 18px; }
+  .inicio .maq-in { padding: 18px 14px 14px; gap: 14px; }
+  .inicio .ponteiro { width: min(100%, 240px); }
+  .inicio .escotilha { width: min(calc(100vh - 500px), 340px); min-width: 260px; }
+  .inicio .seletor { transform: scale(.92); transform-origin: top center; margin-bottom: -10px; }
+  .inicio .chaves { max-width: 220px; }
+}
+
+
+/* ---- arte ainda não colocada: moldura limpa em vez de boneco falso ---- */
+.arte-natty.vazio { align-items: center; }
+.arte-natty.vazio img { display: none; }
+.arte-natty.vazio::after { content: "ARTE DA NATTY\A mockups/natty-scope.webp"; white-space: pre; text-align: center; font-family: var(--osd); font-size: 11px; letter-spacing: .16em; color: var(--txt3); padding: 40px 26px; border: 1px dashed color-mix(in srgb, var(--txt) 28%, transparent); border-radius: 14px; position: relative; z-index: 1; }
+/* ============ finalidades ============ */
+.fins { grid-column: 1 / -1; position: relative; z-index: 3; display: grid; gap: 8px; margin-bottom: 14px; }
+.fins h4, .chaves h4 { font-size: 10px; letter-spacing: .24em; color: var(--txt3); font-weight: 600; font-family: var(--placa-fonte); text-transform: uppercase; }
+.fins .placas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 1100px) { .fins .placas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .fins .placas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fin { position: relative; padding: 9px 4px 8px; border-radius: 7px; font-size: 10.5px; line-height: 1.15; text-align: center; transition: transform .1s, filter .2s; color: #2a1a05; font-weight: 700; }
+.fin small { display: block; font-size: 17px; margin-bottom: 3px; }
+.fin[aria-pressed=false] { filter: brightness(.78) saturate(.85); }
+.fin[aria-pressed=true] { transform: translateY(2px); box-shadow: inset 0 3px 6px rgba(0,0,0,.55), 0 0 0 2px var(--acc), 0 0 18px var(--glow); }
+.fin-desc { font-family: var(--osd); font-size: 12px; color: var(--txt2); letter-spacing: .06em; min-height: 18px; }
+.fin-desc b { color: var(--acc); font-weight: 400; }
+.chaves.ouco { margin-top: 10px; }
+.engrenagem-btn { width: 34px; height: 34px; border-radius: 50%; font-size: 17px; color: #2a1a05; }
+dialog#ajustes { border: 0; padding: 0; background: transparent; max-width: min(560px, 94vw); width: 100%; }
+dialog#ajustes::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3px); }
+.aj { position: relative; border-radius: 18px; padding: 16px; }
+.aj-in { background: var(--esmalte); border-radius: 10px; padding: 18px 20px; display: grid; gap: 16px; box-shadow: inset 0 0 30px #000; max-height: 78vh; overflow: auto; color: #ECEAF4; }
+.aj h3 { font-family: var(--placa-fonte); letter-spacing: .14em; font-size: 12px; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.aj .linha { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.aj .linha > span:last-child { margin-left: auto; font-family: var(--osd); font-size: 12px; color: #8d88a0; }
+.aj .lampada { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; flex: none; }
+.aj .lampada.ok { background: #8fe3b0; box-shadow: 0 0 8px #8fe3b0; } .aj .lampada.aviso { background: var(--rec); box-shadow: 0 0 8px var(--rec); }
+.aj select { background: rgba(0,0,0,.4); color: #ECEAF4; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 5px 8px; font: inherit; }
+.aj .fechar { justify-self: end; padding: 8px 18px; color: #2a1a05; font-weight: 700; }
+.ferram { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.ferram .chip2 { font-family: var(--osd); font-size: 11px; letter-spacing: .1em; padding: 5px 13px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--txt) 25%, transparent); color: var(--txt2); }
+.ferram .chip2[aria-pressed=true] { background: var(--acc); color: var(--bg); border-color: var(--acc); }
+.achados { margin: 8px 0 14px; display: grid; gap: 6px; }
+.achado { display: grid; grid-template-columns: 130px 1fr; gap: 10px; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--txt) 6%, transparent); border-left: 3px solid var(--acc); cursor: pointer; font-size: 14px; }
+.achado .onde { font-family: var(--osd); font-size: 12px; color: var(--acc); }
+.achado mark { background: color-mix(in srgb, var(--acc) 35%, transparent); color: inherit; padding: 0 2px; }
+.resposta { padding: 12px 16px; border-radius: 10px; border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 8%, transparent); margin-bottom: 14px; font-size: 14.5px; }
+.resposta small { display: block; font-family: var(--osd); color: var(--acc); letter-spacing: .12em; margin-bottom: 4px; font-size: 11px; }
+.bobina.cmp { outline: 2px solid var(--video); outline-offset: 4px; border-radius: 10px; }
+.cmp-bar { margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--video); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.nomes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-family: var(--osd); font-size: 11px; letter-spacing: .1em; color: var(--txt3); }
+.nomes input { width: 74px; background: transparent; border: 0; border-bottom: 1px solid var(--m3); color: var(--txt); padding: 3px 2px; font-family: var(--fonte); font-size: 13px; outline: none; }
+.nomes input:focus { border-color: var(--acc); }
+.miolo textarea { width: 100%; margin-top: 8px; background: rgba(0,0,0,.55); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); border-radius: 12px; color: #ECEAF4; padding: 6px 10px; font: inherit; font-size: .9em; text-align: center; outline: none; resize: none; }
+
 /* ============ ESTANTE ============ */
 .estante { max-width: 1280px; margin: 0 auto; padding: 6px 18px 130px; }
 .projecao { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 26px; align-items: center; margin-bottom: 26px; }
@@ -387,11 +459,14 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
     <button class="metal gravado" role="tab" data-v="mesa" aria-selected="false">Mesa</button>
   </nav>
   <div class="temas" id="temas"></div>
+  <button class="engrenagem-btn metal gravado" id="abre-aj" title="Ajustes e oficina" aria-label="Ajustes">⚙</button>
 </header>
 <div class="tema-nome osd" id="tema-nome"></div>
 
 <!-- ================= CAPTAR ================= -->
 <main class="vista ativa" id="v-captar">
+  <div class="inicio">
+  <div class="arte-natty" id="arte-natty" data-e="parada"><div class="halo"></div><img id="natty-arte" src="natty-scope.webp" alt="Natty"></div>
   <div class="maq metal" id="maq">
     <span class="patina"></span>
     <div class="maq-in" id="maq-in">
@@ -400,10 +475,22 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
       <div class="eng" id="g3" style="left:40%;bottom:-90px;width:150px;height:150px;opacity:.3"></div>
       <div class="vapor"><i></i><i></i><i></i></div>
 
+      <div class="fins">
+        <h4>O que vamos fazer?</h4>
+        <div class="placas" id="fins"></div>
+        <div class="fin-desc" id="fin-desc"></div>
+      </div>
+
       <div class="col">
         <div class="ponteiro" id="vu0"></div>
         <div class="seletor" id="seletor">
           <div class="botao-rot anel-metal" id="botao-rot"></div>
+        </div>
+        <div class="chaves ouco" id="ouco">
+          <h4>Como eu ouço</h4>
+          <button class="chave" data-k="falantes" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Separar quem falou</span></button>
+          <button class="chave" data-k="ocr" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Ler a tela (OCR)</span></button>
+          <button class="chave" data-k="legendayt" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Legenda do vídeo primeiro</span></button>
         </div>
       </div>
 
@@ -428,11 +515,14 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
         <div class="ponteiro" id="vu1"></div>
         <div class="chaves" id="chaves">
           <h4>Depois de revelar</h4>
-          <button class="chave" aria-pressed="true"><span class="tr"><i class="al"></i></span><span class="t">Pontos-chave</span></button>
-          <button class="chave" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Ata</span></button>
-          <button class="chave" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Flashcards</span></button>
-          <button class="chave" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Slides</span></button>
-          <button class="chave" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Laudo de bugs</span></button>
+          <button class="chave" data-k="pontos" aria-pressed="true"><span class="tr"><i class="al"></i></span><span class="t">Pontos-chave</span></button>
+          <button class="chave" data-k="didatico" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Explicação didática</span></button>
+          <button class="chave" data-k="ata" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Ata</span></button>
+          <button class="chave" data-k="cartas" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Flashcards</span></button>
+          <button class="chave" data-k="slides" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Slides com prints</span></button>
+          <button class="chave" data-k="apres" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Apresentação</span></button>
+          <button class="chave" data-k="laudo" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Laudo de bugs</span></button>
+          <button class="chave" data-k="legenda" aria-pressed="false"><span class="tr"><i class="al"></i></span><span class="t">Legenda traduzida</span></button>
         </div>
       </div>
 
@@ -443,6 +533,7 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
         <span>DISCO <b>212 GB</b> LIVRE</span>
       </div>
     </div>
+  </div>
   </div>
 </main>
 
@@ -455,7 +546,11 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
         <h2 id="proj-t"></h2><div class="meta" id="proj-m"></div><div class="selos" id="proj-s"></div><div class="botoes" id="proj-b"></div>
       </div>
     </div>
-    <div class="busca"><input placeholder="BUSCAR NO QUE FOI DITO…  margem, prazo, cliente"></div>
+    <div class="busca"><input id="q" placeholder="BUSCAR OU PERGUNTAR…  margem, prazo, cliente"></div>
+    <div class="ferram"><button class="chip2" id="b-perg">PERGUNTAR À NATTY</button><button class="chip2" id="b-cmp" aria-pressed="false">COMPARAR DOIS</button><button class="chip2" id="b-juntar">JUNTAR GRAVAÇÕES</button></div>
+    <div class="resposta" id="resposta" hidden></div>
+    <div class="achados" id="achados"></div>
+    <div class="cmp-bar" id="cmp-bar" hidden></div>
     <div class="prateleira" id="prat"></div>
   </div>
 </main>
@@ -471,6 +566,7 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
         <div class="flash" id="flash"></div>
       </div></div>
       <div>
+        <div class="nomes" id="nomes">QUEM É QUEM <input data-p="1" placeholder="Pessoa 1"><input data-p="2" placeholder="Pessoa 2"><input data-p="3" placeholder="Pessoa 3"></div>
         <div class="papel-wrap"><div class="papel" id="papel"></div></div>
         <div class="corrigir metal" id="corrigir" hidden><span class="gravado" style="letter-spacing:.04em;font-size:12px">Ouvi <b id="c-errado"></b>. Certo:</span><input type="text" id="c-certo" placeholder="como escreve?"><button>Corrigir</button></div>
       </div>
@@ -492,11 +588,32 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
     <div class="fita-wrap"><canvas id="tl"></canvas></div>
     <div class="exportar metal" id="exportar" hidden>
       <span class="osd" id="ex-t"></span>
-      <div class="chips" id="ex-chips"><button class="chip" aria-pressed="true">Pontos-chave</button><button class="chip" aria-pressed="false">Ata</button><button class="chip" aria-pressed="false">Slides</button><button class="chip" aria-pressed="false">Laudo de bugs</button><button class="chip" aria-pressed="false">Flashcards</button></div>
+      <div class="chips" id="ex-chips"><button class="chip" aria-pressed="true">Pontos-chave</button><button class="chip" aria-pressed="false">Explicação</button><button class="chip" aria-pressed="false">Ata</button><button class="chip" aria-pressed="false">Flashcards</button><button class="chip" aria-pressed="false">Slides</button><button class="chip" aria-pressed="false">Apresentação</button><button class="chip" aria-pressed="false">Laudo de bugs</button><button class="chip" aria-pressed="false">Legenda</button><button class="chip" aria-pressed="false">Traduzir</button></div>
       <button class="plaquinha metal gravado" id="ex-ok">Mandar a Natty</button>
     </div>
   </div>
 </main>
+
+<dialog id="ajustes"><div class="aj metal"><div class="aj-in">
+  <div><h3>Como me chamar</h3><div class="linha"><span>Tratamento</span><span><select id="trat"><option>mestre</option><option>mestra</option><option>chefe</option><option>comandante</option></select></span></div></div>
+  <div><h3>IA da Natty (pelo Benjamim)</h3>
+    <div class="linha"><i class="lampada ok"></i><span>1 · Claude Code</span><span>instalado · logado</span></div>
+    <div class="linha"><i class="lampada ok"></i><span>2 · Codex</span><span>instalado · logado</span></div>
+    <div class="linha"><i class="lampada"></i><span>3 · OpenCode</span><span>não encontrado</span></div>
+    <div class="linha"><i class="lampada ok"></i><span>Benjamim</span><span>ligado · porta 7788</span></div>
+    <p style="font-size:12px;color:#8d88a0;margin-top:6px">Se uma IA bater o limite, eu troco para a próxima da fila. Elas só leem e escrevem dentro da pasta do vídeo.</p></div>
+  <div><h3>Oficina (o que a máquina precisa)</h3>
+    <div class="linha"><i class="lampada ok"></i><span>ffmpeg</span><span>7.1</span></div>
+    <div class="linha"><i class="lampada ok"></i><span>Whisper (modelo)</span><span>large-v3 · em cache</span></div>
+    <div class="linha"><i class="lampada ok"></i><span>Tesseract (ler a tela)</span><span>5.5 · português</span></div>
+    <div class="linha"><i class="lampada ok"></i><span>yt-dlp</span><span>atualizado</span></div>
+    <div class="linha"><i class="lampada aviso"></i><span>GStreamer (tela no Wayland)</span><span>falta instalar</span></div></div>
+  <div><h3>Dados e login</h3>
+    <div class="linha"><span>Pasta das transcrições</span><span>~/Natty/transcricoes</span></div>
+    <div class="linha"><span>Login do YouTube pelo navegador</span><span><select><option>nenhum</option><option>Firefox</option><option>Chrome</option></select></span></div>
+    <div class="linha"><span>Tema padrão</span><span>Latão steampunk</span></div></div>
+  <button class="plaquinha metal gravado fechar" id="fecha-aj">Fechar</button>
+</div></div></dialog>
 
 <!-- Natty -->
 <div class="natty" id="natty" data-e="parada">
@@ -541,8 +658,10 @@ function tema(id) {
 $$('#temas button').forEach(b => b.onclick = () => tema(b.dataset.t));
 
 /* ---------------- abas / Natty ---------------- */
-function dizer(e, t) { $('#natty').dataset.e = e; $('#n-e').textContent = 'NATTY · ' + e.toUpperCase(); $('#n-t').textContent = t; }
+let trat = 'mestre';
+function dizer(e, t) { t = t.replace(/mestre/g, trat); $('#natty').dataset.e = e; $('#arte-natty').dataset.e = e; $('#n-e').textContent = 'NATTY · ' + e.toUpperCase(); $('#n-t').textContent = t; }
 function vista(v) {
+  document.body.dataset.vista = v;
   $$('.abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   $$('.vista').forEach(s => s.classList.toggle('ativa', s.id === 'v-' + v));
   if (v === 'mesa') requestAnimationFrame(desenharTL);
@@ -644,12 +763,12 @@ function escolher(f, ini) {
 function mioloFonte() {
   const m = $('#miolo'); $('#tela-fake').hidden = fonte !== 'TELA';
   if (gravando) m.innerHTML = `<b>OUVIDO LIGADO</b>${fonte === 'TELA' ? 'tela + áudio' : 'fale à vontade'}`;
-  else if (fonte === 'LINK') m.innerHTML = `<b>INSIRA A FITA</b>cole o link do vídeo<input placeholder="youtube.com/…" aria-label="Link">`;
+  else if (fonte === 'LINK') m.innerHTML = `<b>INSIRA A FITA</b>um link por linha (lote)<textarea rows="2" placeholder="youtube.com/…" aria-label="Links"></textarea>`;
   else if (fonte === 'ARQ') m.innerHTML = `<b>SOLTE O ARQUIVO</b>áudio ou vídeo<br><span style="color:#6E6B82">.mp3 .opus .mp4 .mkv</span>`;
   else m.innerHTML = `<b>${fonte === 'TELA' ? 'TELA + ÁUDIO' : fonte === 'PC' ? 'SOM DO PC' : 'MICROFONE'}</b>puxe a alavanca`;
   $('#dica').textContent = fonte === 'LINK' || fonte === 'ARQ' ? 'COM LEGENDA BOA EU MOSTRO OS TRECHOS' : 'O ÁUDIO É APAGADO DEPOIS DE TRANSCREVER';
 }
-$$('#chaves .chave').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+$$('.chave').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
 function alternar() {
   if (fonte === 'LINK' || fonte === 'ARQ') { dizer('pensando', 'Recebi a fita. Vou ver se tem legenda.'); novoTake(fonte === 'LINK' ? 'Vídeo do link' : 'arquivo.mp4'); return; }
   gravando = !gravando;
@@ -692,7 +811,7 @@ function bobina(t, i) {
 }
 function estante() {
   $('#prat').innerHTML = takes.map(bobina).join('');
-  $$('.bobina').forEach(el => el.onclick = () => { sel = +el.dataset.i; estante(); });
+  $$('.bobina').forEach(el => { if (cmpOn && cmp.includes(+el.dataset.i)) el.classList.add('cmp'); el.onclick = () => { const i = +el.dataset.i; if (cmpOn) { cmp = cmp.includes(i) ? cmp.filter(x => x !== i) : [...cmp, i].slice(-2); } else sel = i; estante(); }; }); barraCmp();
   const t = takes[sel], rev = t.estado === 'revelando' ? t.pct / 100 : t.estado === 'erro' ? .35 : 1;
   $('#proj-arte').innerHTML = `<div class="rev-blur" style="--rev:${rev};width:100%;height:100%">${arte(t, sel + 2)}</div>`;
   $('#proj-t').textContent = t.nome;
@@ -723,16 +842,17 @@ const falas = [
   [1705, 1, 'Então o risco maior é o prazo do marco dois.'], [2010, 2, 'Concordo. Sugiro revisar o escopo com o cliente.'], [2305, 1, 'Fechamos assim. Eu mando a ata hoje ainda.'],
 ];
 const COR = { 1: 'var(--audio)', 2: '#F5B8D9', 3: 'var(--video)' };
-$('#papel').innerHTML = falas.map((f, i) => `<div class="seg" data-i="${i}"><span class="h">${ms(f[0])}</span><span class="q">P${f[1]}:</span>${f[2]}</div>`).join('');
+const nomesF = {}; const nomeP = n => nomesF[n] || 'Pessoa ' + n;
+function papel() { $('#papel').innerHTML = falas.map((f, i) => `<div class="seg" data-i="${i}"><span class="h">${ms(f[0])}</span><span class="q">${nomeP(f[1])}:</span>${f[2]}</div>`).join(''); $$('.seg').forEach(e => e.onclick = () => ir(falas[+e.dataset.i][0])); }
+papel();
 let pos = 205, tocando = false, selIn = null, selOut = null, telaAtual = -1; const marcas = [];
-$$('.seg').forEach(e => e.onclick = () => ir(falas[+e.dataset.i][0]));
 function ir(s, rolar = true) {
   pos = Math.max(0, Math.min(DUR, s));
   const i = falas.reduce((a, f, k) => f[0] <= pos ? k : a, 0), el = $$('.seg')[i];
   $$('.seg').forEach((e, k) => e.classList.toggle('sel', k === i));
   if (rolar) { const p = $('#papel'); p.scrollTo({ top: el.offsetTop - p.clientHeight / 2 + 20, behavior: 'smooth' }); }
   const f = falas[i], dentro = pos < f[0] + 30 + (f[2].length % 30);
-  $('#legenda').innerHTML = dentro ? `<small style="color:${COR[f[1]]}">PESSOA ${f[1]}</small>${f[2]}` : '';
+  $('#legenda').innerHTML = dentro ? `<small style="color:${COR[f[1]]}">${nomeP(f[1]).toUpperCase()}</small>${f[2]}` : '';
   const ti = telas.reduce((a, t, k) => t.t <= pos ? k : a, 0);
   if (ti !== telaAtual) { telaAtual = ti; $('#p-t').textContent = telas[ti].titulo; $('#p-l').innerHTML = telas[ti].itens.map(x => `<li>${x}</li>`).join(''); $('#c-tela').textContent = `TELA ${ti + 1}/14`; const p = $('#print'); p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca'); }
   const duv = el.querySelector('mark'); $('#corrigir').hidden = !duv || !dentro; if (duv) $('#c-errado').textContent = '“' + duv.textContent + '”';
@@ -744,6 +864,7 @@ $('#b-ini').onclick = () => ir(0); $('#b-vol').onclick = () => ir(pos - 10); $('
 $('#b-i').onclick = () => { selIn = pos; if (selOut != null && selOut <= selIn) selOut = null; exp(); };
 $('#b-o').onclick = () => { selOut = pos; if (selIn == null || selIn >= selOut) selIn = Math.max(0, pos - 60); exp(); };
 $('#b-print').onclick = () => { marcas.push(pos); const f = $('#flash'); f.classList.remove('vai'); void f.offsetWidth; f.classList.add('vai'); dizer('vendo', `Tirei um print aos ${ms(pos)}.`); desenharTL(); };
+$$('#nomes input').forEach(i => i.oninput = () => { nomesF[i.dataset.p] = i.value.trim(); papel(); ir(pos, false); });
 $('#zoom').oninput = () => { const v = +$('#zoom').value; $('#zoom-t').textContent = ms(v).replace(/^0/, ''); desenharTL(); };
 document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if ($('#v-mesa').classList.contains('ativa')) { if (e.code === 'Space') { e.preventDefault(); $('#b-play').click(); } if (e.key === 'i') $('#b-i').click(); if (e.key === 'o') $('#b-o').click(); if (e.key === 'ArrowRight') ir(pos + 5); if (e.key === 'ArrowLeft') ir(pos - 5); } else if ($('#v-captar').classList.contains('ativa') && e.code === 'Space') { e.preventDefault(); alternar(); } });
 function exp() { const ok = selIn != null && selOut != null; $('#exportar').hidden = !ok; if (ok) $('#ex-t').textContent = `TRECHO ${ms(selIn)} → ${ms(selOut)} · ${ms(selOut - selIn)}`; desenharTL(); }
@@ -801,6 +922,48 @@ cv.addEventListener('pointermove', e => { if (!arr) return; const r = cv.getBoun
 cv.addEventListener('pointerup', () => { arr = null; });
 addEventListener('resize', desenharTL);
 
+
+/* ---------------- finalidades ---------------- */
+const FIN = [
+  ['reuniao', '👥', 'Reunião', 'MIC', ['pontos', 'ata'], ['falantes'], 'Vou separar quem falou e preparar a ata.'],
+  ['aula', '🎓', 'Aula', 'LINK', ['pontos', 'didatico', 'cartas'], ['legendayt', 'ocr'], 'Vou ouvir a aula, ler os slides e montar o estudo.'],
+  ['youtube', '▶', 'Vídeo do YouTube', 'LINK', ['pontos'], ['legendayt'], 'Vou ver se o vídeo tem legenda boa antes de ouvir.'],
+  ['teste', '🪲', 'Testar programa', 'TELA', ['laudo', 'slides'], ['ocr'], 'Vou gravar a tela e o que você falar, e procurar os bugs.'],
+  ['entrevista', '🎙', 'Entrevista', 'PC', ['pontos', 'ata'], ['falantes'], 'Vou separar as vozes e anotar o que cada um disse.'],
+  ['apresentar', '🎞', 'Apresentação', 'TELA', ['apres', 'slides'], ['ocr'], 'Vou transformar o que você mostrar numa apresentação.'],
+  ['legendar', '💬', 'Legendar', 'ARQ', ['legenda'], [], 'Vou legendar e traduzir, linha por linha.'],
+  ['livre', '✎', 'Só transcrever', 'MIC', [], [], 'Só a transcrição, com horário.'],
+];
+$('#fins').innerHTML = FIN.map(f => `<button class="fin metal gravado" data-f="${f[0]}" aria-pressed="false"><small>${f[1]}</small>${f[2]}</button>`).join('');
+function finalidade(id) {
+  const f = FIN.find(x => x[0] === id); if (!f || gravando) return;
+  $$('.fin').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === id));
+  $$('.chave').forEach(c => c.setAttribute('aria-pressed', f[4].includes(c.dataset.k) || f[5].includes(c.dataset.k)));
+  escolher(f[3]); $('#fin-desc').innerHTML = `<b>${f[2].toUpperCase()}</b> · ${f[6]}`; dizer('parada', 'Entendido, mestre. ' + f[6]);
+}
+$$('.fin').forEach(b => b.onclick = () => finalidade(b.dataset.f));
+$('#fin-desc').textContent = 'Escolha uma finalidade e eu já ajusto as chaves. Ou mexa nelas à mão.';
+$('#abre-aj').onclick = () => $('#ajustes').showModal(); $('#fecha-aj').onclick = () => $('#ajustes').close();
+$('#ajustes').addEventListener('click', e => { if (e.target.id === 'ajustes') $('#ajustes').close(); });
+$('#trat').onchange = () => { trat = $('#trat').value; dizer('parada', 'Combinado, mestre.'); };
+const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function achar() {
+  const q = $('#q').value.trim(), box = $('#achados'); $('#resposta').hidden = true;
+  if (q.length < 3) { box.innerHTML = ''; return; }
+  const re = new RegExp(esc(q), 'i'), lim = t => t.replace(/<[^>]+>/g, ''), hits = falas.filter(f => re.test(lim(f[2])));
+  box.innerHTML = hits.length ? hits.map(f => `<div class="achado" data-t="${f[0]}"><span class="onde">Reunião · ${ms(f[0])}</span><span>${lim(f[2]).replace(re, m => '<mark>' + m + '</mark>')}</span></div>`).join('') : '<div class="achado"><span class="onde">—</span><span>Não achei isso em nada que eu ouvi.</span></div>';
+  $$('.achado[data-t]').forEach(a => a.onclick = () => { vista('mesa'); ir(+a.dataset.t); });
+}
+$('#q').oninput = achar;
+$('#b-perg').onclick = () => { const q = $('#q').value.trim() || 'qual era a margem alvo?'; $('#achados').innerHTML = ''; const r = $('#resposta'); r.hidden = false; r.innerHTML = '<small>RESPOSTA · SÓ COM O QUE EU OUVI</small>A margem alvo continua em 22%, mas o fornecedor falou em reajustar uma licença no meio do ano. <span style="color:var(--acc)">[Reunião 02:20 e 03:25]</span>'; dizer('parada', `Respondi “${q}” só com os trechos que achei, mestre.`); };
+let cmpOn = false, cmp = [];
+$('#b-cmp').onclick = () => { cmpOn = !cmpOn; cmp = []; $('#b-cmp').setAttribute('aria-pressed', cmpOn); estante(); };
+$('#b-juntar').onclick = () => dizer('pensando', 'Para juntar, escolha as gravações que são partes da mesma reunião.');
+function barraCmp() { const b = $('#cmp-bar'); b.hidden = !cmpOn; if (!cmpOn) return; b.innerHTML = cmp.length < 2 ? `Escolha ${2 - cmp.length} bobina${cmp.length < 1 ? 's' : ''} para comparar.` : `<b>${takes[cmp[0]].nome}</b> × <b>${takes[cmp[1]].nome}</b> <button class="plaquinha metal gravado" id="cmp-ok" style="padding:6px 14px;color:#2a1a05">Mandar ao Comparador</button>`; const ok = $('#cmp-ok'); if (ok) ok.onclick = () => dizer('pensando', 'Vou ler as duas e mostrar onde divergem.'); }
+
+/* arte da Natty: tenta natty-scope.webp, depois .png, e por fim a imagem provisória */
+(function () { const img = $('#natty-arte'), fila = ['natty-scope.png']; img.onerror = () => { const p = fila.shift(); if (p) img.src = p; else $('#arte-natty').classList.add('vazio'); }; })();
+document.body.dataset.vista = 'captar';
 /* ---------------- início ---------------- */
 let salvo = 'latao'; try { salvo = localStorage.getItem('ns-tema-2') || 'latao'; } catch (e) { /* ok */ }
 tema(TEMAS.some(t => t[0] === salvo) ? salvo : 'latao');
