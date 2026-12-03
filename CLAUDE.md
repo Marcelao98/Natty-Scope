@@ -104,7 +104,10 @@ mídia). Os agentes citam trechos pelo horário (`[12:34]`), que vem do
 `transcricao.json`; num vídeo do YouTube o horário vira link `&t=754s`.
 
 
-Detalhes de legenda-primeiro, visual, módulos e agentes: `docs/arquitetura.md`. Interface: `nattyscope/ui/` e `docs/visual.md`.
+Detalhes de legenda-primeiro, visual, módulos e agentes: `docs/arquitetura.md`. Interface: o servidor está em `nattyscope/ui/`
+e a tela nova em `frontend/` (React + TypeScript + Vite; `cd frontend && npm run build` gera `nattyscope/ui/web/`, que vai no git;
+testes: `npx vitest run`, `npx tsc --noEmit`). Agentes pelo Benjamim (opcional): `nattyscope/ui/benjamim*.py` e `frontend/src/benjamim/`;
+o agente só lê e escreve na pasta do vídeo. A interface antiga (`ui/static/`, `docs/visual.md`) fica em `/?ui=antiga`.
 
 ## Princípios
 

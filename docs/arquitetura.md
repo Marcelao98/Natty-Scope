@@ -299,3 +299,18 @@ compara dois vídeos). Não criar agente novo sem necessidade real.
   (`apresentacao.py`), um deck num arquivo só que abre no navegador. O painel monta o deck sozinho
   depois que a pista dos agentes termina.
   Agente novo só aparece depois de reiniciar a sessão do Claude Code.
+
+## Interface nova e Benjamim (0.22 e 0.23)
+
+```
+navegador (frontend/, React)  ──HTTP/SSE──►  nattyscope/ui/servidor.py  ──►  fila, gravador, pasta do vídeo
+        │
+        └─WebSocket──►  Benjamim (127.0.0.1:7788)  ──ACP──►  Claude Code | Codex | OpenCode
+                          (ligado por benjamim_local.py, só vê a pasta das transcrições)
+```
+
+- A interface busca o briefing em `GET /api/video/<pasta>/briefing` (texto do agente + pasta + arquivo de saída), fala com o
+  Benjamim e, no fim, avisa `POST .../concluido`. Quem decide se uma ferramenta pode rodar é `frontend/src/benjamim/permissao.ts`
+  (escrever só na pasta do vídeo, ler também `.claude/agents/`; terminal, rede e o que não der para conferir: recusa).
+- A fila de reserva (`fila.ts`) troca de agente quando um falha e deixa o que falhou descansar por 10 minutos.
+- O pacote Python continua sem chamar API de IA: quem fala com a IA é o Benjamim ou o Claude Code do PC.

@@ -2,15 +2,13 @@
 
 *Video Audio To Almost Everything.* Uma garota robô que ouve tudo.
 
-> **A história.** A Natty é uma bot de mesa de RPG: ela narra, rola dados e,
-> principalmente, **ouve** a sessão inteira para escrever a ata depois. O
-> ouvido dela (o módulo Escriba) é bom demais. Um engenheiro maluco, o
-> Marcelo, copiou esse ouvido e montou em volta dele um corpo de peças
-> diferentes, remendado, com cobre aparecendo nas juntas. Assim nasceu a NattyScope.
-> Ela escuta qualquer vídeo, áudio ou gravação, e depois vira quase qualquer
-> coisa: transcrição, pontos-chave, aula explicada do zero, ata, flashcards,
-> laudo de bugs. O que ela não entende são pessoas (ainda). Aprendeu o mundo
-> por áudio, e por isso odeia música de fundo.
+> **Quem é a Natty.** Uma garota robô, educada, literal e de poucas emoções, que aprendeu o mundo por
+> som e imagem. Ela escuta e vê qualquer vídeo, áudio ou gravação do seu PC e depois vira quase qualquer
+> coisa: transcrição, pontos-chave, aula explicada do zero, ata, flashcards, legenda, slides, laudo de bugs.
+> Chama você de "mestre" (dá para trocar nos Ajustes) e nunca usa o seu nome. O que ela ainda não
+> entende são pessoas. Por isso odeia música de fundo.
+>
+> Nada é lixo para ela: é só aquilo cujo valor ainda não foi reconhecido.
 
 A NattyScope pega **um vídeo do YouTube (ou TikTok), um arquivo de áudio/vídeo ou uma
 gravação do seu PC** e transforma em texto com horário. Depois, os agentes dela
@@ -336,6 +334,20 @@ Limites conhecidos: fala sobreposta erra; um trecho do Whisper vai inteiro para 
 modelo de voz foi treinado em chinês e inglês e os limiares foram medidos só em voz sintética em português:
 teste com reunião real e me conte.
 
+## O painel e a IA da Natty
+
+`nattyscope ui` abre o painel no navegador (só neste computador). Ele é uma "máquina de gravar": **Início** explica o que
+a Natty faz; em **Captar** você escolhe ① de onde vem (microfone, som do PC, tela, link ou arquivo) e ② o que fazer no
+fim (reunião, aula, testar programa...) e puxa a alavanca; a **Estante** guarda as gravações, busca e responde; na **Mesa**
+você lê a fala com os prints da tela, dá nome a quem falou e corrige o que ela não ouviu direito. Tem 13 temas (o padrão
+é escuro). O código da interface está em `frontend/` (React + TypeScript + Vite; `cd frontend && npm install && npm run build`
+gera `nattyscope/ui/web/`). A interface antiga continua em `/?ui=antiga`.
+
+**Agentes pelo Benjamim.** Em Ajustes > IA da Natty dá para ligar o Benjamim, um gateway local que fala com Claude Code, Codex
+e OpenCode. Se um falha (cota, login), o próximo da fila assume. O agente só lê e escreve arquivo **dentro da pasta do
+vídeo**; terminal e internet são recusados. Para embutir o servidor: `node scripts/embutir-benjamim.mjs` (precisa do
+Node 22). Sem o Benjamim, tudo funciona como antes, pelo `claude -p` do PC.
+
 ## Os agentes
 
 Peça pela conversa do Claude Code, em português normal ("faz os pontos-chave
@@ -543,4 +555,9 @@ python -m unittest discover -s tests
 
 ## Licença
 
-MIT. Ver [LICENSE](LICENSE).
+MIT para o código. Ver [LICENSE](LICENSE).
+
+### Licença e uso da personagem
+
+O código segue a licença do repositório, mas **a arte e a personagem Natty (imagens, nome, visual) não estão cobertas por
+ela: todos os direitos reservados.** Fanart é bem-vinda. Conteúdo sexual ou NSFW da Natty não.

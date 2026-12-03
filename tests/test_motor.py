@@ -66,8 +66,8 @@ class TestParametros(unittest.TestCase):
 
     def test_hotwords_so_quando_passado(self):
         duble = ModeloDuble()
-        transcrever(duble, hotwords="Nhalor, Vorric")
-        self.assertEqual(duble.opcoes["hotwords"], "Nhalor, Vorric")
+        transcrever(duble, hotwords="Aldric, Tavi")
+        self.assertEqual(duble.opcoes["hotwords"], "Aldric, Tavi")
 
     def test_hotwords_vazio_continua_desligado(self):
         duble = ModeloDuble()
@@ -231,8 +231,8 @@ class TestLoopComTermos(unittest.TestCase):
 
 class TestTermos(unittest.TestCase):
     def test_um_por_linha_ignorando_vazios_e_comentarios(self):
-        conteudo = "# nomes da campanha\nNhalor\n\n  Vorric  \nElijah Vorren # NPC\n"
-        self.assertEqual(motor.ler_termos(conteudo), "Nhalor, Vorric, Elijah Vorren")
+        conteudo = "# nomes da campanha\nAldric\n\n  Tavi  \nTomas Vale # NPC\n"
+        self.assertEqual(motor.ler_termos(conteudo), "Aldric, Tavi, Tomas Vale")
 
 
 class TestCombinarTermos(unittest.TestCase):
@@ -242,7 +242,7 @@ class TestCombinarTermos(unittest.TestCase):
         self.assertEqual(motor.combinar_termos([a, b]), "IA, Claude, mano, tá ligado")
 
     def test_um_arquivo_so_e_igual_a_ler_termos(self):
-        conteudo = "# nomes\nNhalor\nVorric\n"
+        conteudo = "# nomes\nAldric\nTavi\n"
         self.assertEqual(motor.combinar_termos([conteudo]), motor.ler_termos(conteudo))
 
     def test_nada_vira_string_vazia(self):

@@ -1,7 +1,25 @@
-# Onde estamos (03/11/2026)
+# Onde estamos (03/12/2026)
 
 Arquivo de passagem de bastão: o que foi feito, o que falta e por onde continuar. Quem pega o projeto
 (você ou o Claude Code local) começa por aqui e depois volta ao `CLAUDE.md`.
+
+## 0. A virada para NattyScope (03/12/2026, versões 0.21 a 0.23)
+
+Em três etapas, na branch `claude/gracious-feynman-90y11a` (sem PR aberto, sem merge no `main`):
+
+1. **Nome** (0.21.0): Vatty virou NattyScope. Pacote `nattyscope`, comando `nattyscope` (`vatty` segue como apelido),
+   variáveis `NATTYSCOPE_*` (as `VATTY_*` ainda valem) e pastas `~/.nattyscope` (a `~/.vatty` ainda vale).
+2. **Interface nova** (0.22.0): `frontend/` (React 19 + TypeScript + Vite), a "máquina de gravar" com boas-vindas, Captar,
+   Estante e Mesa, 13 temas (padrão: Natty escuro). Build em `nattyscope/ui/web/` (vai no git, para quem instala só o pacote).
+   A interface antiga fica em `/?ui=antiga`. Conferida no navegador contra um servidor real com dados de exemplo;
+   **ainda não usada no dia a dia** (a gravação pelo painel novo só foi exercitada com o gravador de teste).
+3. **Benjamim** (0.23.0): agentes pelo gateway, com fila de reserva (Claude Code → Codex → OpenCode) e permissão só dentro
+   da pasta do vídeo. Código e fila testados com um Benjamim de mentira. **Nunca rodado contra o Benjamim de verdade**
+   (o repositório dele não estava acessível nesta sessão; o protocolo foi copiado da Natty Fit). A forma exata do pedido
+   de permissão (`toolCall`, `kind`, `locations`) é a do ACP: se o Benjamim mandar outra, a política recusa (falha segura)
+   e o agente não consegue escrever. Primeira coisa a testar: "Pedir à Natty" com o Benjamim ligado.
+
+Ainda falta: o **modo de ver o vídeo/tela em tempo real** na escotilha da máquina (só desenhado como ideia).
 
 ## 1. Estado do repositório
 
