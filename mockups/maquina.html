@@ -17,7 +17,7 @@
   --mostrador:#EADBB4; --tinta:#2a1d0a; --agulha:#16110a; --papel:#EBDFC2;
   --placa-fonte: 'Cinzel','Trajan Pro',Georgia,'Times New Roman',serif;
   --osd: ui-monospace,'JetBrains Mono',Consolas,monospace; --fonte:'Outfit Variable','Outfit',system-ui,'Segoe UI',sans-serif;
-  --glow: rgba(217,176,85,.16); --patina-op: 0; --sombra-osd: none;
+  --glow: rgba(217,176,85,.16); --patina-op: 0; --patina-rgb: 95,190,165; --sombra-osd: none;
 }
 [data-tema=patina] {
   --bg:#06100f; --txt:#DDEFE9; --txt2:#8DB3AA; --txt3:#557a72;
@@ -71,6 +71,50 @@
   --sombra-osd: 1.5px 0 #FF3DCB,-1.5px 0 #00F0FF; --glow: rgba(255,61,203,.12);
 }
 
+/* ===== temas novos ===== */
+[data-tema=perola] {  /* o cabelo dela: pérola, rosa, lilás e azul-claro */
+  --bg:#0c0a14; --txt:#F1ECFA; --txt2:#B6AACF; --txt3:#7a6f99;
+  --acc:#F2D58F; --video:#9FDCF5; --audio:#C9BDF2; --rec:#FF7EB6;
+  --m1:#b6a2ec; --m2:#ffd3ea; --m3:#8fd3f0; --m4:#ffffff;
+  --gravado:#3a2a5a; --esmalte:#0a0814; --nixie:#9FDCF5;
+  --mostrador:#F7F1FF; --tinta:#3a2a5a; --agulha:#6a4fd0; --papel:#F4EDFA;
+  --placa-fonte:'Outfit Variable','Outfit',system-ui,sans-serif; --glow: rgba(255,126,182,.14);
+}
+[data-tema=sucata] {  /* onde ela foi achada: ferro velho, ferrugem e remendos */
+  --bg:#0d0805; --txt:#EBD9BE; --txt2:#B39A78; --txt3:#76624a;
+  --acc:#E6A15F; --video:#9FDCF5; --audio:#C9BDF2; --rec:#FFB02B;
+  --m1:#3a1d0e; --m2:#b4592a; --m3:#6b3a1d; --m4:#e8aa74;
+  --gravado:#1a0c05; --esmalte:#0a0603; --nixie:#FF6A2B;
+  --mostrador:#D9C7A3; --tinta:#3a2210; --agulha:#7a1d08; --papel:#D8C9A6;
+  --placa-fonte:Impact,'Arial Narrow',sans-serif; --glow: rgba(180,89,42,.16); --patina-op: .95; --patina-rgb: 190,80,30;
+}
+[data-tema=nautilus] {  /* submarino: aço naval, lâmpadas âmbar */
+  --bg:#04090e; --txt:#DCEAF0; --txt2:#8CA5B3; --txt3:#56707f;
+  --acc:#E8B65A; --video:#6AD7E8; --audio:#A7B8FF; --rec:#FF5A3C;
+  --m1:#1b2933; --m2:#8aa2b0; --m3:#44596a; --m4:#d6eaf4;
+  --gravado:#07131c; --esmalte:#03080c; --nixie:#E8B65A;
+  --mostrador:#DDE8EC; --tinta:#0d2230; --agulha:#B3261E; --papel:#E1E6E2;
+  --placa-fonte:Georgia,'Times New Roman',serif; --glow: rgba(106,215,232,.12);
+}
+[data-tema=decor] {  /* art déco: ouro, esmeralda e raios de sol */
+  --bg:#05080a; --txt:#F1E8CF; --txt2:#B3A580; --txt3:#76694a;
+  --acc:#E6C35C; --video:#7FE0C4; --audio:#C9BDF2; --rec:#E0553B;
+  --m1:#3d2f14; --m2:#e6c35c; --m3:#a8842a; --m4:#fff4c8;
+  --gravado:#0d2a21; --esmalte:#04120e; --nixie:#5FE0B0;
+  --mostrador:#F1E8CF; --tinta:#0d3b2e; --agulha:#0d3b2e; --papel:#EFE6CB;
+  --placa-fonte:'Poiret One','Optima','Gill Sans',sans-serif; --glow: rgba(95,224,176,.1);
+}
+[data-tema=decor] .maq-in { background-image: repeating-conic-gradient(from 0deg at 50% 118%, rgba(230,195,92,.075) 0 5deg, transparent 5deg 10deg); }
+[data-tema=daguer] {  /* daguerreótipo: prata sobre sépia, 1839 */
+  --bg:#0f0c09; --txt:#EDE4D0; --txt2:#B3A88F; --txt3:#7a705c;
+  --acc:#D8C9A3; --video:#C8C0AC; --audio:#A99D86; --rec:#B24A33;
+  --m1:#4a4338; --m2:#cfc6b4; --m3:#8c8372; --m4:#f6f1e4;
+  --gravado:#1d1812; --esmalte:#120e0a; --nixie:#EBDDB8;
+  --mostrador:#E8DEC6; --tinta:#2a2218; --agulha:#2a2218; --papel:#E6DCC4;
+  --placa-fonte:Georgia,'Times New Roman',serif; --osd:Georgia,'Times New Roman',serif; --fonte:Georgia,'Times New Roman',serif; --glow: rgba(216,201,163,.1);
+}
+[data-tema=daguer] .vidro, [data-tema=daguer] .player, [data-tema=daguer] .dentro { filter: sepia(.75) contrast(1.05); }
+
 * { box-sizing: border-box; margin: 0; }
 html, body { min-height: 100%; }
 body { background: var(--bg); color: var(--txt); font-family: var(--fonte); font-size: 15px; line-height: 1.4; overflow-x: hidden;
@@ -97,7 +141,7 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
 .reb::after { content:""; position: absolute; left: 1.5px; right: 1.5px; top: 4.5px; height: 1px; background: rgba(0,0,0,.4); transform: rotate(35deg); }
 .reb.a { left: 8px; top: 8px; } .reb.b { right: 8px; top: 8px; } .reb.c { left: 8px; bottom: 8px; } .reb.d { right: 8px; bottom: 8px; }
 .patina { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: var(--patina-op);
-  background: radial-gradient(circle at 12% 88%, rgba(95,190,165,.55), transparent 22%), radial-gradient(circle at 92% 14%, rgba(95,190,165,.4), transparent 20%), radial-gradient(circle at 60% 98%, rgba(95,190,165,.3), transparent 18%); mix-blend-mode: screen; }
+  background: radial-gradient(circle at 12% 88%, rgba(var(--patina-rgb), .55), transparent 22%), radial-gradient(circle at 92% 14%, rgba(var(--patina-rgb), .4), transparent 20%), radial-gradient(circle at 60% 98%, rgba(var(--patina-rgb), .3), transparent 18%); mix-blend-mode: screen; }
 
 /* ============ topo ============ */
 .topo { display: flex; align-items: center; gap: 16px; padding: 12px 18px; flex-wrap: wrap; position: relative; z-index: 6; }
@@ -108,7 +152,7 @@ body[data-tema=vhs]::before, body[data-tema=noturna]::before { opacity: 1; backg
 .abas button[aria-selected=false] { filter: brightness(.62) saturate(.8); }
 .abas button[aria-selected=true] { transform: translateY(2px); box-shadow: inset 0 3px 6px rgba(0,0,0,.55), 0 0 18px var(--glow), 0 0 0 2px var(--acc); }
 .abas .n { display: inline-block; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--rec); color: #fff; font-size: 11px; text-shadow: none; letter-spacing: 0; }
-.temas { display: flex; gap: 6px; align-items: center; padding: 5px 9px; border-radius: 99px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.12); }
+.temas { display: flex; flex-wrap: wrap; max-width: 330px; justify-content: center; gap: 6px; align-items: center; padding: 5px 9px; border-radius: 99px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.12); }
 .temas button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; overflow: hidden; position: relative; }
 .temas button[aria-pressed=true] { border-color: var(--txt); }
 .temas span { position: absolute; inset: 0; }
@@ -475,6 +519,11 @@ $$('.maq, .moldura, .deck, .exportar').forEach(el => { if (!el.querySelector(':s
 const TEMAS = [
   ['latao', 'Latão steampunk', 'a Natty · latão polido, nixie âmbar, ponteiros e engrenagens', 'conic-gradient(#fff0b8,#d9b055,#98702a,#fff0b8)'],
   ['patina', 'Cobre e pátina', 'cobre envelhecido com verdigris e vapor azul-esverdeado', 'conic-gradient(#f6c19b,#cd8250,#8c5230,#7FE3C8,#f6c19b)'],
+  ['perola', 'Pérola', 'o cabelo dela: pérola, rosa, lilás e azul-claro, com tubos azul-gelo', 'conic-gradient(#fff,#ffd3ea,#b6a2ec,#8fd3f0,#fff)'],
+  ['sucata', 'Sucata', 'onde ela foi achada: cobre enferrujado e laranja de fornalha', 'linear-gradient(135deg,#e8aa74,#b4592a 50%,#3a1d0e 51%)'],
+  ['nautilus', 'Nautilus', 'submarino: aço naval azulado e lâmpadas âmbar', 'linear-gradient(135deg,#d6eaf4,#8aa2b0 50%,#E8B65A 51% 70%,#1b2933 71%)'],
+  ['decor', 'Art déco', 'ouro, esmeralda e raios de sol dos anos 20', 'conic-gradient(#fff4c8,#e6c35c,#04120e,#5FE0B0,#fff4c8)'],
+  ['daguer', 'Daguerreótipo', 'prata sobre sépia, como a primeira fotografia (1839)', 'linear-gradient(135deg,#f6f1e4,#8c8372 55%,#2a2218 56%)'],
   ['leica', 'Leica', 'prata escovada, preto fosco e o ponto vermelho', 'linear-gradient(135deg,#fff,#8d8e93 50%,#E4002B 51% 70%,#0a0a0b 71%)'],
   ['polaroid', 'Polaroid', 'plástico creme, tubos laranja e faixa arco-íris', 'linear-gradient(135deg,#E8453C 0 25%,#F6A623 25% 50%,#4DB36A 50% 75%,#3AA5D9 75%)'],
   ['super8', 'Super 8', 'bronze escuro, âmbar e grão de filme caseiro', 'linear-gradient(135deg,#FFB347,#a8774a 55%,#140C07 56%)'],
